@@ -68,28 +68,54 @@
     <link rel="stylesheet" href="../css/styles.css" />
   </head>
   <body>
-    <header class="navbar" aria-label="Main Navigation">
-      <a href="../" class="logo" aria-label="Go to homepage">flipp</a>
-      <nav class="nav-links">
-        <a href="../tools/" class="nav-link">Tools</a>
-        <a href="../blog/" class="nav-link">Blog</a>
-        <a href="../about/" class="nav-link">About</a>
-      </nav>
-    </header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="../">flipp</a><span class="pipe">|</span
+      ><span class="tagline">file converter</span>
+      <div class="nav-end">
+        <a
+          href="mailto:idontknowaman@gmail.com?subject=Flipp%20Feedback"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="feedback-btn"
+        >
+          <span class="feedback-text">Give feedback</span>
+          <img
+            src="../assets/icons/thumbs-up-down.png"
+            alt="Feedback icon"
+            class="feedback-img"
+            width="24"
+            height="24"
+          />
+        </a>
+        <a
+          href="https://github.com/unfollowaman/flipp"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-star-btn"
+        >
+          <span class="github-star-text">Star it on</span>
+          <img
+            src="../assets/icons/github-logo.png"
+            alt="GitHub logo"
+            class="github-star-img"
+          />
+        </a>
+      </div>
+    </nav>
 
-    <main class="tool-page-main">
+    <main class="tool-page-main privacy-policy-page">
       <div class="section-inner">
-        <section class="tool-content-section" style="margin-top: 0">
-          <p class="blog-post-date" style="margin-bottom: 8px">
-            LAST UPDATED: MAY 14, 2026
+        <section class="tool-content-section">
+          <p class="blog-post-date">
+            Last updated: <time datetime="2026-09-30">September 30, 2026</time>
           </p>
           <h1 class="tcs-headline">Privacy Policy</h1>
 
           <article>
-            <p class="tcs-body" style="font-size: 16px; margin-bottom: 16px">
+            <p class="privacy-lead">
               Flipp is a browser-based file and PDF processing platform designed around a simple principle: your documents should not need to leave your device merely because you want to convert, merge, compress, split, protect, unlock, sign, or otherwise modify them.
             </p>
-            <p class="tcs-body" style="font-size: 16px; margin-bottom: 24px">
+            <p class="privacy-lead">
               This Privacy Policy explains what information Flipp handles, what happens to documents when you use our tools, what information may be collected by website infrastructure or analytics services, and the technical limitations you should understand before using the service.
             </p>
 
@@ -139,410 +165,472 @@
               </ul>
             </div>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Our Privacy-First Architecture
+            <nav class="privacy-toc" aria-label="Privacy Policy sections">
+              <div class="privacy-toc-title">Policy Contents</div>
+              <ol class="privacy-toc-list">
+                <li><a href="#architecture"><span class="privacy-toc-num">01</span>Our Privacy-First Architecture</a></li>
+                <li><a href="#selecting-a-file"><span class="privacy-toc-num">02</span>What Happens When You Select a File?</a></li>
+                <li><a href="#no-upload-processing"><span class="privacy-toc-num">03</span>Your Files Are Not Uploaded for Core Processing</a></li>
+                <li><a href="#visibility"><span class="privacy-toc-num">04</span>What Flipp Can and Cannot See</a></li>
+                <li><a href="#data-categories"><span class="privacy-toc-num">05</span>Document Data vs. Website Usage Data</a></li>
+                <li><a href="#no-document-storage"><span class="privacy-toc-num">06</span>No Flipp Document Storage</a></li>
+                <li><a href="#temporary-memory"><span class="privacy-toc-num">07</span>Temporary Browser Memory</a></li>
+                <li><a href="#browser-storage"><span class="privacy-toc-num">08</span>Browser Storage</a></li>
+                <li><a href="#downloaded-files"><span class="privacy-toc-num">09</span>Downloaded Files</a></li>
+                <li><a href="#network-infrastructure"><span class="privacy-toc-num">10</span>Network Requests and Website Infrastructure</a></li>
+                <li><a href="#hosting"><span class="privacy-toc-num">11</span>Hosting and Cloudflare</a></li>
+                <li><a href="#analytics"><span class="privacy-toc-num">12</span>Analytics</a></li>
+                <li><a href="#cookies"><span class="privacy-toc-num">13</span>Cookies</a></li>
+                <li><a href="#third-party-libraries"><span class="privacy-toc-num">14</span>Third-Party Libraries</a></li>
+                <li><a href="#passwords"><span class="privacy-toc-num">15</span>PDF Passwords, Protection, and Unlocking</a></li>
+                <li><a href="#digital-signatures"><span class="privacy-toc-num">16</span>Digital Signatures</a></li>
+                <li><a href="#security-model"><span class="privacy-toc-num">17</span>Security Model</a></li>
+                <li><a href="#why-local-matters"><span class="privacy-toc-num">18</span>Why Local Processing Matters</a></li>
+                <li><a href="#not-collected"><span class="privacy-toc-num">19</span>What We Do Not Collect Through Core PDF Processing</a></li>
+                <li><a href="#may-collect"><span class="privacy-toc-num">20</span>Information We May Collect</a></li>
+                <li><a href="#not-needed"><span class="privacy-toc-num">21</span>Information We Do Not Need</a></li>
+                <li><a href="#data-retention"><span class="privacy-toc-num">22</span>Data Retention</a></li>
+                <li><a href="#your-responsibility"><span class="privacy-toc-num">23</span>Your Responsibility</a></li>
+                <li><a href="#childrens-privacy"><span class="privacy-toc-num">24</span>Children's Privacy</a></li>
+                <li><a href="#international-users"><span class="privacy-toc-num">25</span>International Users</a></li>
+                <li><a href="#privacy-rights"><span class="privacy-toc-num">26</span>Your Privacy Rights</a></li>
+                <li><a href="#policy-changes"><span class="privacy-toc-num">27</span>Changes to This Privacy Policy</a></li>
+                <li><a href="#contact"><span class="privacy-toc-num">28</span>Contact</a></li>
+              </ol>
+            </nav>
+
+            <h2 id="architecture" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">01</span>
+              <span>Our Privacy-First Architecture</span>
             </h2>
             <p class="tcs-body">
               Flipp is designed around <strong>client-side processing</strong>.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               When you use one of Flipp's supported file tools, the intended processing flow is:
             </p>
-            <p class="tcs-body" style="font-weight: 700; background: var(--cream); padding: 12px 16px; border: var(--border-std); border-radius: var(--radius-sm); margin: 12px 0;">
+            <p class="tcs-body privacy-compare-flow privacy-compare-good">
               Your file → Your browser → Processing on your device → Generated result → Your device
             </p>
             <p class="tcs-body">
               rather than:
             </p>
-            <p class="tcs-body" style="font-weight: 700; background: #f0f0f0; padding: 12px 16px; border: 1px solid #ccc; border-radius: var(--radius-sm); margin: 12px 0; color: #666;">
+            <p class="tcs-body privacy-compare-flow privacy-compare-bad">
               Your file → Upload → Remote server → Processing → Download
             </p>
             <p class="tcs-body">
               This distinction is important. Flipp's core file-processing architecture does not require your PDF or other input document to be uploaded to a Flipp application server for processing. The processing logic runs inside your web browser using JavaScript and browser APIs.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               This architecture is also reflected in the way Flipp's tools are implemented: PDF parsing, rendering, manipulation, compression, bundling, OCR, and PDF generation are performed using browser-side code and libraries. Because the document-processing work happens locally, Flipp does not need to maintain a central copy of your documents in order to provide the core conversion functionality.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              What Happens When You Select a File?
+            <h2 id="selecting-a-file" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">02</span>
+              <span>What Happens When You Select a File?</span>
             </h2>
             <p class="tcs-body">
               When you select or drag a file into a Flipp tool, your browser gives the webpage access to that file through the browser's local file-handling mechanisms. Flipp can then read the file in your browser and perform the requested operation locally.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               For example:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 10px; margin-bottom: 20px">
-              <li style="margin-bottom: 8px"><strong>PDF → PNG</strong> reads and renders PDF pages in your browser.</li>
-              <li style="margin-bottom: 8px"><strong>Images → PDF</strong> reads selected images and constructs a PDF in your browser.</li>
-              <li style="margin-bottom: 8px"><strong>Merge PDF</strong> reads multiple PDFs and combines them locally.</li>
-              <li style="margin-bottom: 8px"><strong>Split PDF</strong> reads the selected document and creates the requested output locally.</li>
-              <li style="margin-bottom: 8px"><strong>Compress PDF</strong> processes the document locally according to the selected compression method.</li>
-              <li style="margin-bottom: 8px"><strong>Add Page Numbers</strong> modifies the document locally.</li>
-              <li style="margin-bottom: 8px"><strong>Protect PDF</strong> applies the supported protection operation locally.</li>
-              <li style="margin-bottom: 8px"><strong>Unlock PDF</strong> processes supported password/restriction removal locally.</li>
-              <li style="margin-bottom: 8px"><strong>PDF → Text</strong> extracts text locally where supported.</li>
-              <li style="margin-bottom: 8px"><strong>Text → PDF</strong> generates a PDF locally.</li>
-              <li style="margin-bottom: 8px"><strong>Watermarking, signing, rearranging, and similar operations</strong> are likewise performed in the browser.</li>
+            <ul class="tcs-body privacy-list">
+              <li><strong>PDF → PNG</strong> reads and renders PDF pages in your browser.</li>
+              <li><strong>Images → PDF</strong> reads selected images and constructs a PDF in your browser.</li>
+              <li><strong>Merge PDF</strong> reads multiple PDFs and combines them locally.</li>
+              <li><strong>Split PDF</strong> reads the selected document and creates the requested output locally.</li>
+              <li><strong>Compress PDF</strong> processes the document locally according to the selected compression method.</li>
+              <li><strong>Add Page Numbers</strong> modifies the document locally.</li>
+              <li><strong>Protect PDF</strong> applies the supported protection operation locally.</li>
+              <li><strong>Unlock PDF</strong> processes supported password/restriction removal locally.</li>
+              <li><strong>PDF → Text</strong> extracts text locally where supported.</li>
+              <li><strong>Text → PDF</strong> generates a PDF locally.</li>
+              <li><strong>Watermarking, signing, rearranging, and similar operations</strong> are likewise performed in the browser.</li>
             </ul>
             <p class="tcs-body">
               The exact capabilities and limitations can vary by tool and by the PDF itself.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Your Files Are Not Uploaded for Core Processing
+            <h2 id="no-upload-processing" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">03</span>
+              <span>Your Files Are Not Uploaded for Core Processing</span>
             </h2>
             <p class="tcs-body">
               Flipp's core PDF tools are designed so that the files you select remain on your device during processing. Your document is not intentionally transmitted to a Flipp processing server merely because you selected it in one of our tools.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               This means there is no normal Flipp workflow in which:
             </p>
-            <ol class="tcs-body" style="padding-left: 20px; margin-top: 10px; margin-bottom: 20px">
-              <li style="margin-bottom: 6px">you select a PDF,</li>
-              <li style="margin-bottom: 6px">Flipp uploads that PDF to a backend,</li>
-              <li style="margin-bottom: 6px">a remote server processes it,</li>
-              <li style="margin-bottom: 6px">the server stores the result, and</li>
-              <li style="margin-bottom: 6px">you download the processed document.</li>
+            <ol class="tcs-body privacy-ordered-list">
+              <li>you select a PDF,</li>
+              <li>Flipp uploads that PDF to a backend,</li>
+              <li>a remote server processes it,</li>
+              <li>the server stores the result, and</li>
+              <li>you download the processed document.</li>
             </ol>
             <p class="tcs-body">
               Instead, processing takes place within your browser. This architecture significantly reduces the amount of sensitive document data that needs to leave your device.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              What Flipp Can and Cannot See
+            <h2 id="visibility" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">04</span>
+              <span>What Flipp Can and Cannot See</span>
             </h2>
             <p class="tcs-body">
               Because core document processing occurs locally, Flipp's application does not normally receive the contents of the files you process through those tools. This means Flipp is not designed to inspect, index, read, or maintain a server-side copy of the text, images, signatures, or other document content contained in your PDF.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               However, this should not be interpreted as a promise that your entire interaction with the website is invisible to every third party. Website hosting, analytics, security infrastructure, your browser, your operating system, and your network provider can operate independently of Flipp's document-processing code. This distinction is why this policy separates <strong>document data</strong> from <strong>website usage data</strong>.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Document Data vs. Website Usage Data
+            <h2 id="data-categories" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">05</span>
+              <span>Document Data vs. Website Usage Data</span>
             </h2>
             <p class="tcs-body">
               These are two different categories of information:
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               <strong>Document data</strong> includes information contained inside files you select, such as:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 8px; margin-bottom: 16px">
-              <li style="margin-bottom: 6px">PDF text</li>
-              <li style="margin-bottom: 6px">photographs and scanned pages</li>
-              <li style="margin-bottom: 6px">names appearing inside documents</li>
-              <li style="margin-bottom: 6px">signatures</li>
-              <li style="margin-bottom: 6px">metadata contained in files</li>
-              <li style="margin-bottom: 6px">other information embedded in the document</li>
+            <ul class="tcs-body privacy-list">
+              <li>PDF text</li>
+              <li>photographs and scanned pages</li>
+              <li>names appearing inside documents</li>
+              <li>signatures</li>
+              <li>metadata contained in files</li>
+              <li>other information embedded in the document</li>
             </ul>
             <p class="tcs-body">
               Flipp's client-side architecture is designed to keep this information on your device during core processing.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               <strong>Website usage data</strong> is information associated with interacting with a website, such as browser/device information, pages visited, approximate geographic information, referral information, or technical request information, depending on the services currently enabled on the website. Website usage data should not be confused with the contents of a PDF.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              No Flipp Document Storage
+            <h2 id="no-document-storage" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">06</span>
+              <span>No Flipp Document Storage</span>
             </h2>
             <p class="tcs-body">
               Flipp does not maintain a document-storage system for files processed through its core browser-based tools. There is therefore no Flipp document library where your processed PDFs are retained for later retrieval.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Generated files are made available to you through your browser so that you can save them to your device. Once you have saved a generated document, that copy is controlled by your device and operating system rather than by Flipp. Flipp cannot retrieve a file from your Downloads folder simply because it was previously generated using the website.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Temporary Browser Memory
+            <h2 id="temporary-memory" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">07</span>
+              <span>Temporary Browser Memory</span>
             </h2>
             <p class="tcs-body">
               Client-side processing does not mean that a file exists nowhere. Your browser must temporarily hold and process file data in memory while an operation is running. Depending on the tool, a browser may also use temporary browser-managed resources while reading, rendering, generating, or manipulating a document. This is necessary for local processing.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Flipp does not treat this temporary browser memory as permanent document storage. Users should nevertheless understand that browser memory is part of their local computing environment. The operating system, browser, extensions, malware, screen-recording software, or other software already present on a device can potentially access information on that device. Flipp cannot protect a device from threats that exist outside Flipp's application.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Browser Storage
+            <h2 id="browser-storage" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">08</span>
+              <span>Browser Storage</span>
             </h2>
             <p class="tcs-body">
               Some web applications may use browser-managed storage or memory for technical reasons. Where Flipp uses browser storage, that storage is controlled by the browser on your device rather than by a Flipp document-storage server.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Browser storage can generally be cleared through your browser's controls, and its lifetime depends on the specific storage mechanism and browser behavior. Flipp does not use browser storage as a replacement for a remote document-storage system.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Downloaded Files
+            <h2 id="downloaded-files" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">09</span>
+              <span>Downloaded Files</span>
             </h2>
             <p class="tcs-body">
               When Flipp finishes processing a document, the resulting file is delivered to your browser for you to save. The downloaded copy becomes a file on your device. Flipp does not control what happens to that copy after it has been downloaded.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               If a document contains sensitive information, you are responsible for protecting the resulting file using appropriate device security, filesystem permissions, encryption, password protection, or other measures available on your device.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Network Requests and Website Infrastructure
+            <h2 id="network-infrastructure" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">10</span>
+              <span>Network Requests and Website Infrastructure</span>
             </h2>
             <p class="tcs-body">
               "Client-side processing" specifically describes the processing of your files. It does not mean that loading a website requires absolutely no network communication.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Your browser must retrieve the Flipp website and its JavaScript, CSS, fonts, libraries, images, and other resources before the application can run. The website may also communicate with infrastructure used to host, deliver, secure, analyze, or otherwise operate the website. These website-level requests are separate from uploading your PDF for remote processing. Flipp's architecture is intentionally designed so that downloading the application and processing your document are separate operations.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Hosting and Cloudflare
+            <h2 id="hosting" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">11</span>
+              <span>Hosting and Cloudflare</span>
             </h2>
             <p class="tcs-body">
               Flipp is deployed using static web hosting infrastructure (such as Cloudflare Pages).
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Hosting infrastructure is responsible for delivering the website's static files to your browser. It is not used as the processing environment for the PDFs handled by Flipp's core tools. Hosting providers may necessarily process technical request information associated with serving a website, such as IP addresses, timestamps, browser information, requested resources, and security-related information, according to their own infrastructure and privacy practices.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               The hosting provider's ability to deliver Flipp's website should not be interpreted as the hosting provider receiving the contents of every PDF that you process.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Analytics
+            <h2 id="analytics" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">12</span>
+              <span>Analytics</span>
             </h2>
             <p class="tcs-body">
               Flipp may use website analytics to understand how the website is used and which features are useful.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               When analytics services are enabled, they can provide information such as:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 8px; margin-bottom: 16px">
-              <li style="margin-bottom: 6px">pages visited</li>
-              <li style="margin-bottom: 6px">interactions with the website</li>
-              <li style="margin-bottom: 6px">approximate geographic information</li>
-              <li style="margin-bottom: 6px">browser/device characteristics</li>
-              <li style="margin-bottom: 6px">traffic sources</li>
-              <li style="margin-bottom: 6px">general usage patterns</li>
+            <ul class="tcs-body privacy-list">
+              <li>pages visited</li>
+              <li>interactions with the website</li>
+              <li>approximate geographic information</li>
+              <li>browser/device characteristics</li>
+              <li>traffic sources</li>
+              <li>general usage patterns</li>
             </ul>
             <p class="tcs-body">
               Analytics are configured so that document contents are not intentionally sent as analytics data. Flipp does not use analytics as a mechanism for uploading PDF contents for processing. In the current implementation of this website, no third-party tracking scripts or web analytics trackers are embedded in the application code. If analytics providers or their configuration change in the future, this section will be updated accordingly.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Cookies
+            <h2 id="cookies" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">13</span>
+              <span>Cookies</span>
             </h2>
             <p class="tcs-body">
               Flipp may use cookies or similar browser technologies where required for website functionality, analytics, security, or other technical purposes.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Cookies or browser storage used for website operations do not contain the contents of the PDFs processed through Flipp's core tools. You can manage or delete cookies through your browser's privacy settings. Disabling certain cookies may affect some website functionality or analytics behavior.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Third-Party Libraries
+            <h2 id="third-party-libraries" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">14</span>
+              <span>Third-Party Libraries</span>
             </h2>
             <p class="tcs-body">
               Flipp uses browser-side open-source libraries to provide PDF functionality. Depending on the tool, these include technologies such as:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 10px; margin-bottom: 20px">
-              <li style="margin-bottom: 8px"><strong>PDF.js</strong> for PDF parsing and rendering</li>
-              <li style="margin-bottom: 8px"><strong>jsPDF</strong> for PDF generation</li>
-              <li style="margin-bottom: 8px"><strong>PDF-lib</strong> for PDF manipulation</li>
-              <li style="margin-bottom: 8px"><strong>JSZip</strong> for creating ZIP archives</li>
-              <li style="margin-bottom: 8px"><strong>Tesseract.js</strong> for OCR/text recognition</li>
-              <li style="margin-bottom: 8px"><strong>SignaturePad</strong> for visual signature drawing inputs</li>
+            <ul class="tcs-body privacy-list">
+              <li><strong>PDF.js</strong> for PDF parsing and rendering</li>
+              <li><strong>jsPDF</strong> for PDF generation</li>
+              <li><strong>PDF-lib</strong> for PDF manipulation</li>
+              <li><strong>JSZip</strong> for creating ZIP archives</li>
+              <li><strong>Tesseract.js</strong> for OCR/text recognition</li>
+              <li><strong>SignaturePad</strong> for visual signature drawing inputs</li>
             </ul>
             <p class="tcs-body">
               These libraries execute as part of the browser application. Using a third-party open-source library does not automatically mean that your PDF is uploaded to that library's developer or organization. In Flipp's client-side architecture, the library code operates locally against the file data supplied to it by your browser.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              PDF Passwords, Protection, and Unlocking
+            <h2 id="passwords" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">15</span>
+              <span>PDF Passwords, Protection, and Unlocking</span>
             </h2>
             <p class="tcs-body">
               Some Flipp tools interact with password-protected or restricted PDFs. These operations are particularly sensitive, so the same client-side architecture applies: supported password and PDF-protection operations are performed in your browser rather than by sending the document to a remote processing server.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               When a PDF requires an opening password, that password is supplied by you to the local browser application for the operation. Flipp does not need to receive the password on a backend server in order to perform supported client-side processing.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               We do not describe this security as military-grade, bank-grade, or unbreakable. PDF password protection itself also has technical limitations determined by the PDF format specification and the specific PDF library being used.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Digital Signatures
+            <h2 id="digital-signatures" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">16</span>
+              <span>Digital Signatures</span>
             </h2>
             <p class="tcs-body">
               Flipp's Sign PDF functionality allows users to place a visual signature into a PDF.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               A visual signature inserted into a PDF should not automatically be described as a legally certified digital signature, cryptographic signature, electronic-signature service, or identity-verification service unless the implementation explicitly provides those capabilities. Users should distinguish between adding a visual signature to a document and using a certified digital-signature system.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Security Model
+            <h2 id="security-model" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">17</span>
+              <span>Security Model</span>
             </h2>
             <p class="tcs-body">
               Flipp's primary privacy/security advantage comes from minimizing data movement. If a sensitive PDF does not need to leave the device, there is no need for Flipp to maintain a server-side copy of that PDF merely to perform the conversion. This reduces an important category of risk: centralized document collection.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               However, no web application can guarantee absolute security. The security of a locally processed document also depends on:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 8px; margin-bottom: 16px">
-              <li style="margin-bottom: 6px">the security of the user's device</li>
-              <li style="margin-bottom: 6px">the user's operating system</li>
-              <li style="margin-bottom: 6px">browser security</li>
-              <li style="margin-bottom: 6px">installed browser extensions</li>
-              <li style="margin-bottom: 6px">malware or other malicious software</li>
-              <li style="margin-bottom: 6px">network security</li>
-              <li style="margin-bottom: 6px">the integrity of the website code delivered to the browser</li>
-              <li style="margin-bottom: 6px">the security of third-party infrastructure used to deliver the website</li>
+            <ul class="tcs-body privacy-list">
+              <li>the security of the user's device</li>
+              <li>the user's operating system</li>
+              <li>browser security</li>
+              <li>installed browser extensions</li>
+              <li>malware or other malicious software</li>
+              <li>network security</li>
+              <li>the integrity of the website code delivered to the browser</li>
+              <li>the security of third-party infrastructure used to deliver the website</li>
             </ul>
             <p class="tcs-body">
               Flipp's client-side architecture reduces unnecessary document transmission, but it does not make a compromised device or browser secure.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Why Local Processing Matters
+            <h2 id="why-local-matters" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">18</span>
+              <span>Why Local Processing Matters</span>
             </h2>
             <p class="tcs-body">
               Traditional online document converters commonly need to receive a document before they can process it. That creates an additional data-transfer step:
             </p>
-            <p class="tcs-body" style="font-weight: 700; background: #f0f0f0; padding: 12px 16px; border: 1px solid #ccc; border-radius: var(--radius-sm); margin: 12px 0; color: #666;">
+            <p class="tcs-body privacy-compare-flow privacy-compare-bad">
               Device → Internet → Server → Processing → Internet → Device
             </p>
             <p class="tcs-body">
               Flipp is designed around:
             </p>
-            <p class="tcs-body" style="font-weight: 700; background: var(--cream); padding: 12px 16px; border: var(--border-std); border-radius: var(--radius-sm); margin: 12px 0;">
+            <p class="tcs-body privacy-compare-flow privacy-compare-good">
               Device → Browser → Processing → Device
             </p>
             <p class="tcs-body">
               Keeping processing local means sensitive documents such as personal records, academic documents, contracts, scanned IDs, forms, or business files do not need to be routinely transferred to a remote processing backend merely to perform a conversion. This is the core privacy principle behind Flipp.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              What We Do Not Collect Through Core PDF Processing
+            <h2 id="not-collected" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">19</span>
+              <span>What We Do Not Collect Through Core PDF Processing</span>
             </h2>
             <p class="tcs-body">
               Flipp's core browser-based PDF processing is not designed to collect:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 10px; margin-bottom: 20px">
-              <li style="margin-bottom: 8px">the contents of your PDFs</li>
-              <li style="margin-bottom: 8px">copies of your uploaded documents</li>
-              <li style="margin-bottom: 8px">generated PDF contents</li>
-              <li style="margin-bottom: 8px">document text for server-side processing</li>
-              <li style="margin-bottom: 8px">images contained in your documents</li>
-              <li style="margin-bottom: 8px">signatures contained in your documents</li>
-              <li style="margin-bottom: 8px">PDF passwords for server-side processing</li>
+            <ul class="tcs-body privacy-list">
+              <li>the contents of your PDFs</li>
+              <li>copies of your uploaded documents</li>
+              <li>generated PDF contents</li>
+              <li>document text for server-side processing</li>
+              <li>images contained in your documents</li>
+              <li>signatures contained in your documents</li>
+              <li>PDF passwords for server-side processing</li>
             </ul>
             <p class="tcs-body">
               This list describes the document-processing architecture. It should not be interpreted as a guarantee that no technical information whatsoever is generated when visiting a website.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Information We May Collect
+            <h2 id="may-collect" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">20</span>
+              <span>Information We May Collect</span>
             </h2>
             <p class="tcs-body">
               Depending on the features and services currently enabled on Flipp, we may receive limited website-related information such as:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 10px; margin-bottom: 20px">
-              <li style="margin-bottom: 6px">technical request information</li>
-              <li style="margin-bottom: 6px">browser and device information</li>
-              <li style="margin-bottom: 6px">approximate geographic information</li>
-              <li style="margin-bottom: 6px">pages or features visited</li>
-              <li style="margin-bottom: 6px">referral/traffic information</li>
-              <li style="margin-bottom: 6px">analytics events</li>
-              <li style="margin-bottom: 6px">information voluntarily provided when contacting us</li>
+            <ul class="tcs-body privacy-list">
+              <li>technical request information</li>
+              <li>browser and device information</li>
+              <li>approximate geographic information</li>
+              <li>pages or features visited</li>
+              <li>referral/traffic information</li>
+              <li>analytics events</li>
+              <li>information voluntarily provided when contacting us</li>
             </ul>
             <p class="tcs-body">
               We do not require an account for the core PDF-processing tools. If additional account-based or interactive features are introduced in the future, this Privacy Policy should be updated to explain what additional information those features require.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Information We Do Not Need
+            <h2 id="not-needed" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">21</span>
+              <span>Information We Do Not Need</span>
             </h2>
             <p class="tcs-body">
               The core Flipp tools do not require users to create an account merely to process a PDF. Therefore, core processing does not require us to maintain a profile containing your:
             </p>
-            <ul class="tcs-body" style="padding-left: 20px; margin-top: 10px; margin-bottom: 20px">
-              <li style="margin-bottom: 6px">name</li>
-              <li style="margin-bottom: 6px">email address</li>
-              <li style="margin-bottom: 6px">phone number</li>
-              <li style="margin-bottom: 6px">home address</li>
-              <li style="margin-bottom: 6px">payment information</li>
+            <ul class="tcs-body privacy-list">
+              <li>name</li>
+              <li>email address</li>
+              <li>phone number</li>
+              <li>home address</li>
+              <li>payment information</li>
             </ul>
             <p class="tcs-body">
               unless you voluntarily provide such information through another part of the website or a future service that explicitly requires it.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Data Retention
+            <h2 id="data-retention" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">22</span>
+              <span>Data Retention</span>
             </h2>
             <p class="tcs-body">
               Flipp does not maintain a document-storage system for the files processed by its core browser tools. Because the core processing is performed locally, there is no normal server-side document-processing queue or document library from which Flipp needs to later delete your PDF.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Website analytics and infrastructure providers may retain technical or usage information according to their own retention policies. Those records are different from the contents of documents processed locally in your browser.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Your Responsibility
+            <h2 id="your-responsibility" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">23</span>
+              <span>Your Responsibility</span>
             </h2>
             <p class="tcs-body">
               Privacy is shared between the application and the device on which it runs.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               If you process highly sensitive documents, use a trusted and up-to-date browser and operating system, keep your device secure, avoid untrusted browser extensions, and protect downloaded files appropriately. If your device is compromised, local processing cannot prevent malicious software that already has access to your device from reading information available to the browser or filesystem.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Children's Privacy
+            <h2 id="childrens-privacy" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">24</span>
+              <span>Children's Privacy</span>
             </h2>
             <p class="tcs-body">
               Flipp's core tools are general-purpose file-processing tools and are not specifically directed at children. We do not intentionally request personal information from children through the core PDF-processing workflow.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               If you believe a child has provided personal information through Flipp, contact us so the situation can be reviewed.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              International Users
+            <h2 id="international-users" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">25</span>
+              <span>International Users</span>
             </h2>
             <p class="tcs-body">
               Flipp can be accessed from different countries. Because core document processing occurs in your browser, the document-processing operation itself is designed not to require transferring your document to a Flipp processing server in another country.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               Website hosting, security, analytics, and other infrastructure may operate across different locations depending on the providers and services currently used by Flipp. Users should consider the laws and requirements applicable to them when processing particularly sensitive documents.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Your Privacy Rights
+            <h2 id="privacy-rights" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">26</span>
+              <span>Your Privacy Rights</span>
             </h2>
             <p class="tcs-body">
               Because Flipp does not maintain user accounts or a server-side library of documents for its core tools, traditional requests such as "delete my stored PDF" may not apply to documents that were processed entirely in your browser.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               You control local copies of documents through your device and browser. Where Flipp or a third-party service does process website-related personal information, applicable privacy rights may depend on the nature of the information, the service involved, and the laws applicable to you.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Changes to This Privacy Policy
+            <h2 id="policy-changes" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">27</span>
+              <span>Changes to This Privacy Policy</span>
             </h2>
             <p class="tcs-body">
               Flipp may update this Privacy Policy when its tools, infrastructure, analytics configuration, or other relevant practices change. When material changes are made, the "Last Updated" date at the beginning of this page will be updated.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               We encourage users to review this page periodically, particularly before processing highly sensitive documents.
             </p>
 
-            <h2 class="tcs-subheadline" style="margin-top: 40px">
-              Contact
+            <h2 id="contact" class="privacy-section-heading">
+              <span class="privacy-section-num" aria-hidden="true">28</span>
+              <span>Contact</span>
             </h2>
             <p class="tcs-body">
               If you have questions about this Privacy Policy, Flipp's client-side processing architecture, document handling, or privacy practices, contact us through the contact method provided on the Flipp website or repository.
             </p>
-            <p class="tcs-body" style="margin-top: 12px">
+            <p class="tcs-body privacy-p-gap">
               If you believe you have identified a security or privacy issue, please report it responsibly so that it can be investigated.
             </p>
           </article>
@@ -586,46 +674,69 @@
         </div>
       </div>
       <div class="footer-inner">
-        <p class="footer-tagline">
-          Zero-server. Fully in-browser.<br />Free forever.
-        </p>
-
-        <a
-          href="https://github.com/julez-dev/flipp"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="github-star-btn"
-          aria-label="Star flipp on GitHub"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            class="gh-star-icon"
-            aria-hidden="true"
+        <div class="footer-social" aria-label="Social links">
+          <a
+            class="footer-social-link"
+            href="https://x.com/unfollowaman"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (Twitter)"
           >
-            <path
-              fill-rule="evenodd"
-              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-            ></path>
-          </svg>
-          <span class="gh-star-text">Star</span>
-        </a>
-
+            <picture>
+              <source srcset="../assets/icons/x.webp" type="image/webp" />
+              <img
+                class="footer-social-img img-x"
+                width="36"
+                height="36"
+                src="../assets/icons/x.png"
+                alt="X (formerly Twitter)"
+              />
+            </picture>
+          </a>
+          <a
+            class="footer-social-link"
+            href="https://www.instagram.com/unfollowaman_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <picture>
+              <source srcset="../assets/icons/instagram-new.webp" type="image/webp" />
+              <img
+                class="footer-social-img img-ig"
+                width="29"
+                height="29"
+                src="../assets/icons/instagram-new.png"
+                alt="Instagram"
+              />
+            </picture>
+          </a>
+          <a
+            class="footer-social-link"
+            href="mailto:idontknowaman@gmail.com"
+            aria-label="Gmail"
+          >
+            <img
+              class="footer-social-img img-gmail"
+              width="48"
+              height="48"
+              src="../assets/icons/gmail-new.png"
+              alt="Email Support"
+            />
+          </a>
+        </div>
         <a
-          href="https://www.producthunt.com/posts/flipp?embed=true&utm_source=badge-featured&utm_medium=badge&utm_souce=badge-flipp"
+          href="https://www.producthunt.com/products/flipp-3?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-flipp-3"
           target="_blank"
           rel="noopener noreferrer"
-          class="footer-ph-badge"
+          class="product-hunt-badge footer-ph-badge"
         >
           <img
             src="../assets/icons/producthunt-featured.svg"
-            alt="flipp - Secure&#0044;&#0032;client&#0045;side&#0032;PDF&#0032;tools&#0032;built&#0032;for&#0032;speed&#0032;&#0038;&#0032;privacy | Product Hunt"
-            width="250"
-            height="54"
+            alt="Flipp - Private PDF Tools That Never Upload Your Files | Product Hunt"
           />
         </a>
+        <div class="footer-copy">@unfollowaman</div>
       </div>
     </footer>
     <script src="../js/header-nav.js" defer></script>
