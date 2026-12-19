@@ -12,6 +12,7 @@ let pagesOrder = [];
 let cleanedBlob = null;
 let pdfDocument = null;
 let undoManager = null;
+let initialPageCount = 0;
 
 const dropZoneEl = document.getElementById("delete-drop-zone");
 const fileInputEl = document.getElementById("delete-file-input");
@@ -21,6 +22,9 @@ const progressLabel = document.getElementById("delete-progress-label");
 const previewArea = document.getElementById("delete-preview-area");
 const previewGrid = document.getElementById("delete-preview-grid");
 const countEl = document.getElementById("delete-file-count");
+const deltaEl = document.getElementById("delete-delta-status");
+const rangeInputEl = document.getElementById("delete-range-input");
+const rangeBtnEl = document.getElementById("delete-range-btn");
 const undoBtn = document.getElementById("delete-undo-btn");
 const deleteBtn = document.getElementById("delete-btn");
 const resultsArea = document.getElementById("delete-results");
@@ -125,7 +129,9 @@ async function renderThumbnails(numPages) {
     canvas.height = 0;
   }
   previewGrid.innerHTML = "";
+  initialPageCount = numPages;
   countEl.textContent = `${numPages} page${numPages !== 1 ? "s" : ""}`;
+  updateStatusAndActionLabel(numPages);
 
   const fragment = document.createDocumentFragment();
   const BATCH_SIZE = 5;
@@ -197,6 +203,115 @@ async function loadPdfAndRenderThumbnails() {
   }
 }
 
+function updateStatusAndActionLabel(remainingCount) {
+  if (deltaEl) {
+    if (initialPageCount > 0 && remainingCount < initialPageCount) {
+      const removed = initialPageCount - remainingCount;
+      deltaEl.textContent = `${removed} removed · ${remainingCount} of ${initialPageCount} kept`;
+      deltaEl.classList.add("has-changes");
+    } else {
+      deltaEl.textContent = "";
+      deltaEl.classList.remove("has-changes");
+    }
+  }
+  if (deleteBtn) {
+    deleteBtn.textContent = remainingCount > 0
+      ? `Generate Cleaned PDF (${remainingCount})`
+      : "Generate Cleaned PDF";
+    deleteBtn.disabled = remainingCount === 0;
+  }
+}
+
+function parsePageRanges(raw, totalPages) {
+  const input = String(raw || "").trim();
+  if (!input) return { error: "Enter page numbers or ranges (e.g. 2, 5-8)." };
+  if (totalPages <= 0) return { error: "Load a PDF first." };
+
+  const indices = new Set();
+  const parts = input.split(",");
+
+  for (const rawPart of parts) {
+    const part = rawPart.trim();
+    if (!part) continue;
+
+    if (part.includes("-")) {
+      const bounds = part.split("-").map((s) => s.trim());
+      if (bounds.length !== 2 || !/^\d+$/.test(bounds[0]) || !/^\d+$/.test(bounds[1])) {
+        return { error: `Invalid range "${part}". Use format like 5-8.` };
+      }
+      const start = parseInt(bounds[0], 10);
+      const end = parseInt(bounds[1], 10);
+      if (start < 1 || end < 1 || start > end || end > totalPages) {
+        return { error: `Range "${part}" is out of bounds (1-${totalPages}).` };
+      }
+      for (let p = start; p <= end; p++) {
+        indices.add(p - 1);
+      }
+    } else {
+      if (!/^\d+$/.test(part)) {
+        return { error: `Invalid page number "${part}".` };
+      }
+      const pageNum = parseInt(part, 10);
+      if (pageNum < 1 || pageNum > totalPages) {
+        return { error: `Page ${pageNum} is out of bounds (1-${totalPages}).` };
+      }
+      indices.add(pageNum - 1);
+    }
+  }
+
+  if (indices.size === 0) {
+    return { error: "Enter at least one valid page number." };
+  }
+
+  return { indices: Array.from(indices).sort((a, b) => a - b) };
+}
+
+function handleBulkRangeDelete() {
+  if (!previewGrid || !rangeInputEl) return;
+  const activeCards = Array.from(previewGrid.querySelectorAll(".img-thumb-card"))
+    .filter((card) => !card.classList.contains("is-deleting"));
+
+  const parsed = parsePageRanges(rangeInputEl.value, activeCards.length);
+  if (parsed.error) {
+    showToast(parsed.error, "error");
+    return;
+  }
+
+  if (parsed.indices.length >= activeCards.length) {
+    showToast("At least one page must remain in the PDF.", "error");
+    return;
+  }
+
+  const cardsToRemove = parsed.indices.map((idx) => activeCards[idx]).filter(Boolean);
+  if (undoManager && typeof undoManager.deletePagesBatch === "function") {
+    undoManager.deletePagesBatch(cardsToRemove);
+  } else {
+    cardsToRemove.forEach((card) => {
+      if (undoManager && typeof undoManager.deletePage === "function") {
+        undoManager.deletePage(card);
+      } else {
+        card.remove();
+      }
+    });
+    updatePagesOrder();
+  }
+
+  rangeInputEl.value = "";
+  showToast(`Removed ${cardsToRemove.length} page${cardsToRemove.length !== 1 ? "s" : ""}.`);
+}
+
+if (rangeBtnEl && typeof rangeBtnEl.addEventListener === "function") {
+  rangeBtnEl.addEventListener("click", handleBulkRangeDelete);
+}
+if (rangeInputEl && typeof rangeInputEl.addEventListener === "function") {
+  rangeInputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleBulkRangeDelete();
+    }
+  });
+}
+
 // ── Update Remaining Pages State ───────────────────────
 function updatePagesOrder() {
   const allCards = Array.from(previewGrid.querySelectorAll(".img-thumb-card"))
@@ -208,6 +323,8 @@ function updatePagesOrder() {
   } else {
     countEl.textContent = `${allCards.length} page${allCards.length !== 1 ? "s" : ""}`;
   }
+
+  updateStatusAndActionLabel(allCards.length);
 
   // Update displayed page numbers and accessible labels
   allCards.forEach((card, index) => {
@@ -301,6 +418,7 @@ function resetDelete() {
   pagesOrder = [];
   cleanedBlob = null;
   pdfDocument = null;
+  initialPageCount = 0;
   if (undoManager) undoManager.reset();
 
   dropZoneEl.style.display = "block";
@@ -313,6 +431,15 @@ function resetDelete() {
   }
   previewGrid.innerHTML = "";
   countEl.textContent = "";
+  if (deltaEl) {
+    deltaEl.textContent = "";
+    deltaEl.classList.remove("has-changes");
+  }
+  if (rangeInputEl) rangeInputEl.value = "";
+  if (deleteBtn) {
+    deleteBtn.textContent = "Generate Cleaned PDF";
+    deleteBtn.disabled = false;
+  }
   setProgress(progressBar, progressLabel, 0, "");
 }
 

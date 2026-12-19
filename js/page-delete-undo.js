@@ -317,6 +317,47 @@ export class PageDeleteUndoManager {
   }
 
   /**
+   * Delete multiple page cards in one batch without spawning overlapping animations.
+   * Each card is recorded in undo history in order so Undo restores them cleanly.
+   * @param {HTMLElement[]} cards - Target card elements to remove.
+   */
+  deletePagesBatch(cards) {
+    if (!Array.isArray(cards) || cards.length === 0) return;
+
+    const validCards = cards.filter((c) => c && !c.classList.contains("is-deleting") && this.container.contains(c));
+    if (validCards.length === 0) return;
+
+    const allCards = Array.from(this.container.querySelectorAll(".img-thumb-card"));
+    // Sort ascending by current DOM order so snapshots stay accurate
+    const snapshots = validCards
+      .map((card) => ({
+        card,
+        index: allCards.indexOf(card),
+        nextSibling: card.nextElementSibling,
+      }))
+      .sort((a, b) => a.index - b.index);
+
+    // Push in ascending order and remove from DOM in reverse so undo pops from last to first
+    for (let i = 0; i < snapshots.length; i++) {
+      const snap = snapshots[i];
+      snap.card.remove();
+      this.history.push({
+        card: snap.card,
+        nextSibling: snap.nextSibling,
+        index: snap.index,
+        pageLabel: `Page ${snap.index + 1}`,
+      });
+    }
+
+    this.hasEverDeleted = true;
+    this.updateUndoBtnUI();
+    if (typeof this.onUpdate === "function") {
+      this.onUpdate();
+    }
+    announce(`${snapshots.length} page${snapshots.length !== 1 ? "s" : ""} deleted.`);
+  }
+
+  /**
    * Undo the most recent page deletion.
    */
   async undo() {

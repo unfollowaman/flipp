@@ -12,6 +12,7 @@ let pagesOrder = [];
 let rearrangedBlob = null;
 let pdfDocument = null;
 let undoManager = null;
+let initialPageCount = 0;
 
 const dropZoneEl = document.getElementById("rearrange-drop-zone");
 const fileInputEl = document.getElementById("rearrange-file-input");
@@ -21,6 +22,7 @@ const progressLabel = document.getElementById("rearrange-progress-label");
 const previewArea = document.getElementById("rearrange-preview-area");
 const previewGrid = document.getElementById("rearrange-preview-grid");
 const countEl = document.getElementById("rearrange-file-count");
+const deltaEl = document.getElementById("rearrange-delta-status");
 const undoBtn = document.getElementById("rearrange-undo-btn");
 const rearrangeBtn = document.getElementById("rearrange-btn");
 const resultsArea = document.getElementById("rearrange-results");
@@ -125,7 +127,9 @@ async function renderThumbnails(numPages) {
     canvas.height = 0;
   }
   previewGrid.innerHTML = "";
+  initialPageCount = numPages;
   countEl.textContent = `${numPages} page${numPages !== 1 ? "s" : ""}`;
+  updateRearrangeStatus(numPages);
 
   const fragment = document.createDocumentFragment();
   const BATCH_SIZE = 5;
@@ -197,6 +201,25 @@ async function loadPdfAndRenderThumbnails() {
   }
 }
 
+function updateRearrangeStatus(remainingCount) {
+  if (deltaEl) {
+    if (initialPageCount > 0 && remainingCount < initialPageCount) {
+      const removed = initialPageCount - remainingCount;
+      deltaEl.textContent = `${removed} removed · ${remainingCount} of ${initialPageCount} kept`;
+      deltaEl.classList.add("has-changes");
+    } else {
+      deltaEl.textContent = "";
+      deltaEl.classList.remove("has-changes");
+    }
+  }
+  if (rearrangeBtn) {
+    rearrangeBtn.textContent = remainingCount > 0
+      ? `Generate Rearranged PDF (${remainingCount})`
+      : "Generate Rearranged PDF";
+    rearrangeBtn.disabled = remainingCount === 0;
+  }
+}
+
 // ── Drag-to-reorder ─────────────────────────────────────
 function updatePagesOrder() {
   const allCards = Array.from(previewGrid.querySelectorAll(".img-thumb-card")).filter(
@@ -209,6 +232,8 @@ function updatePagesOrder() {
   } else {
     countEl.textContent = `${allCards.length} page${allCards.length !== 1 ? "s" : ""}`;
   }
+
+  updateRearrangeStatus(allCards.length);
 
   // Update displayed page numbers
   allCards.forEach((card, index) => {
@@ -295,6 +320,7 @@ function resetRearrange() {
   pagesOrder = [];
   rearrangedBlob = null;
   pdfDocument = null;
+  initialPageCount = 0;
   if (undoManager) undoManager.reset();
 
   dropZoneEl.style.display = "block";
@@ -307,6 +333,14 @@ function resetRearrange() {
   }
   previewGrid.innerHTML = "";
   countEl.textContent = "";
+  if (deltaEl) {
+    deltaEl.textContent = "";
+    deltaEl.classList.remove("has-changes");
+  }
+  if (rearrangeBtn) {
+    rearrangeBtn.textContent = "Generate Rearranged PDF";
+    rearrangeBtn.disabled = false;
+  }
   setProgress(progressBar, progressLabel, 0, "");
 }
 

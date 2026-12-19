@@ -227,7 +227,7 @@
   </head>
   <body>
     <nav class="navbar" aria-label="Main navigation">
-      <a class="logo" href="../../">flipp</a>
+      <a class="logo" href="../../">Flipp</a>
       <span class="pipe">|</span>
       <span class="tagline">file converter</span>
       <div class="nav-end">
@@ -318,13 +318,16 @@
 
         <!-- Preview Area -->
         <div class="preview-area" id="rearrange-preview-area">
-          <div class="preview-header">
-            <span class="preview-count" id="rearrange-file-count"></span>
+          <div class="preview-header preview-header--sticky">
+            <div class="preview-count-wrap">
+              <span class="preview-count" id="rearrange-file-count"></span>
+              <span class="preview-delta" id="rearrange-delta-status" aria-live="polite"></span>
+            </div>
             <button class="undo-btn" id="rearrange-undo-btn" style="display: none;">
               ↩ Undo Delete
             </button>
             <button class="cta-btn cta-pink" id="rearrange-btn">
-              Download Rearranged PDF
+              Generate Rearranged PDF
             </button>
           </div>
           <div class="img-reorder-hint">Drag cards to reorder pages</div>

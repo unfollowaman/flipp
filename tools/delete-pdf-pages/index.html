@@ -235,7 +235,7 @@
   </head>
   <body>
     <nav class="navbar" aria-label="Main navigation">
-      <a class="logo" href="../../">flipp</a>
+      <a class="logo" href="../../">Flipp</a>
       <span class="pipe">|</span>
       <span class="tagline">file converter</span>
       <div class="nav-end">
@@ -326,16 +326,31 @@
 
         <!-- Preview Area -->
         <div class="preview-area" id="delete-preview-area">
-          <div class="preview-header">
-            <span class="preview-count" id="delete-file-count"></span>
+          <div class="preview-header preview-header--sticky">
+            <div class="preview-count-wrap">
+              <span class="preview-count" id="delete-file-count"></span>
+              <span class="preview-delta" id="delete-delta-status" aria-live="polite"></span>
+            </div>
+            <div class="bulk-range-bar">
+              <input
+                type="text"
+                id="delete-range-input"
+                class="bulk-range-input"
+                placeholder="e.g. 2, 5-8"
+                aria-label="Page range to remove"
+              />
+              <button type="button" id="delete-range-btn" class="bulk-range-btn">
+                Remove pages
+              </button>
+            </div>
             <button class="undo-btn" id="delete-undo-btn" style="display: none;">
               ↩ Undo Delete
             </button>
             <button class="cta-btn cta-pink" id="delete-btn">
-              Download PDF
+              Generate Cleaned PDF
             </button>
           </div>
-          <div class="img-reorder-hint">Click ✕ on any page thumbnail to delete it. You can also drag pages to adjust order.</div>
+          <div class="img-reorder-hint">Click ✕ on any page thumbnail or enter ranges like <strong>2, 5-8</strong> above to remove pages. You can also drag pages to adjust order.</div>
           <div class="img-preview-grid" id="delete-preview-grid"></div>
         </div>
 
@@ -397,7 +412,7 @@
             <div class="tcs-step-body">
               <div class="tcs-step-title">Download your cleaned file</div>
               <div class="tcs-step-desc">
-                Click "Download PDF" to save your updated file. The newly generated PDF will contain only the pages you kept.
+                Click "Generate Cleaned PDF" to build your updated file containing only the pages you kept, then download it directly to your device.
               </div>
             </div>
           </div>
