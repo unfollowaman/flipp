@@ -3256,7 +3256,6 @@ for Dynamic UI Sections */
   pointer-events: none;
   scroll-margin-top: 80px;
   transition:
-    max-height 0.35s cubic-bezier(0.2, 0, 0, 1),
     opacity 0.25s ease-out,
     margin 0.3s ease-out,
     padding 0.3s ease-out,
@@ -3265,7 +3264,8 @@ for Dynamic UI Sections */
 .options-bar.is-visible,
 .preview-area.is-visible,
 .results-area.is-visible {
-  max-height: 2000px;
+  max-height: none;
+  overflow: visible;
   opacity: 1;
   margin-top: 24px;
   pointer-events: auto;

@@ -592,4 +592,20 @@ test('delete-pdf-pages functionality', async (t) => {
 
     resetDelete();
   });
+
+  await t.test('visible preview, options, and results areas do not clip long multi-page PDFs', () => {
+    const srcCss = fs.readFileSync(path.join(__dirname, '../css/styles.src.css'), 'utf8');
+    const distCss = fs.readFileSync(path.join(__dirname, '../css/styles.css'), 'utf8');
+
+    assert.match(
+      srcCss,
+      /\.options-bar\.is-visible,\s*\.preview-area\.is-visible,\s*\.results-area\.is-visible\s*\{[^}]*max-height:\s*none;[^}]*overflow:\s*visible;/s
+    );
+    assert.match(
+      distCss,
+      /\.options-bar\.is-visible,\.preview-area\.is-visible,\.results-area\.is-visible\{[^}]*max-height:none;[^}]*overflow:visible/
+    );
+    assert.ok(!srcCss.includes('max-height: 2000px'), 'styles.src.css must not cap dynamic areas at 2000px');
+    assert.ok(!distCss.includes('max-height:2000px'), 'styles.css must not cap dynamic areas at 2000px');
+  });
 });
