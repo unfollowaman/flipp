@@ -2,16 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <!-- prettier-ignore -->
     <title>Page Not Found | Flipp</title>
-    <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,7 +22,177 @@
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
   <body>
-    <p>Page Not Found</p>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="logo" href="/" aria-label="Flipp home">
+        <span class="logo-text">Flipp</span>
+      </a>
+      <span class="pipe">|</span>
+      <span class="tagline">file converter</span>
+      <div class="nav-end">
+        <a
+          href="mailto:idontknowaman@gmail.com?subject=Flipp%20Feedback"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="feedback-btn"
+        >
+          <span class="feedback-text">Give feedback</span>
+          <img
+            src="/assets/icons/thumbs-up-down.png"
+            alt="Feedback icon"
+            class="feedback-img"
+            width="24"
+            height="24"
+          />
+        </a>
+        <a
+          href="https://github.com/unfollowaman/flipp"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="github-star-btn"
+        >
+          <span class="github-star-text">Star it on</span>
+          <img
+            src="/assets/icons/github-logo.png"
+            alt="GitHub logo"
+            class="github-star-img"
+            width="24"
+            height="24"
+          />
+        </a>
+      </div>
+    </nav>
+
+    <main class="not-found-main">
+      <div class="section-inner">
+        <section class="not-found-card" aria-labelledby="not-found-heading">
+          <div class="not-found-badge">404 · Page Not Found</div>
+          <h1 id="not-found-heading" class="not-found-title">
+            This page went missing.
+          </h1>
+          <p class="not-found-desc">
+            The link may be outdated or mistyped. Head back home or pick a
+            browser-only PDF tool below—nothing ever leaves your device.
+          </p>
+          <div class="not-found-actions">
+            <a href="/" class="cta-btn not-found-primary-btn">
+              ← Back to Home
+            </a>
+            <a href="/tools/" class="cta-btn not-found-secondary-btn">
+              Browse All 16 Tools →
+            </a>
+          </div>
+          <div class="not-found-shortcuts" aria-label="Popular PDF tools">
+            <span class="not-found-shortcuts-label">Popular tools:</span>
+            <a href="/tools/merge-pdf/" class="not-found-shortcut-link">Merge PDF</a>
+            <a href="/tools/split-pdf/" class="not-found-shortcut-link">Split PDF</a>
+            <a href="/tools/compress-pdf/" class="not-found-shortcut-link">Compress PDF</a>
+            <a href="/tools/edit-pdf/" class="not-found-shortcut-link">Edit PDF</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer" aria-label="Site footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="/" class="footer-brand-logo" aria-label="Flipp home">flipp</a>
+        </div>
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3 class="footer-col-title">Tools</h3>
+            <ul class="footer-tools-links">
+              <li><a href="/tools/pdf-to-png/" class="footer-link">PDF to PNG</a></li>
+              <li><a href="/tools/images-to-pdf/" class="footer-link">Images to PDF</a></li>
+              <li><a href="/tools/merge-pdf/" class="footer-link">Merge PDF</a></li>
+              <li><a href="/tools/split-pdf/" class="footer-link">Split PDF</a></li>
+              <li><a href="/tools/compress-pdf/" class="footer-link">Compress PDF</a></li>
+              <li><a href="/tools/protect-pdf/" class="footer-link">Protect PDF</a></li>
+              <li><a href="/tools/unlock-pdf/" class="footer-link">Unlock PDF</a></li>
+              <li><a href="/tools/add-page-numbers/" class="footer-link">Add Page Numbers</a></li>
+              <li><a href="/tools/text-to-pdf/" class="footer-link">Text to PDF</a></li>
+              <li><a href="/tools/pdf-to-text/" class="footer-link">PDF to Text</a></li>
+              <li><a href="/tools/delete-pdf-pages/" class="footer-link">Delete PDF Pages</a></li>
+              <li><a href="/tools/rearrange-pdf/" class="footer-link">Rearrange PDF</a></li>
+              <li><a href="/tools/add-watermark/" class="footer-link">Add Watermark</a></li>
+              <li><a href="/tools/sign-pdf/" class="footer-link">Sign PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-col-title">Info</h3>
+            <ul class="footer-info-links">
+              <li><a href="/blog/" class="footer-link">Blog</a></li>
+              <li><a href="/about/" class="footer-link">About</a></li>
+              <li><a href="/privacy-policy/" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <div class="footer-social" aria-label="Social links">
+          <a
+            class="footer-social-link"
+            href="https://x.com/unfollowaman"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X (Twitter)"
+          >
+            <picture>
+              <source srcset="/assets/icons/x.webp" type="image/webp" />
+              <img
+                class="footer-social-img img-x"
+                width="36"
+                height="36"
+                src="/assets/icons/x.png"
+                alt="X (formerly Twitter)"
+              />
+            </picture>
+          </a>
+          <a
+            class="footer-social-link"
+            href="https://www.instagram.com/unfollowaman_/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          >
+            <picture>
+              <source srcset="/assets/icons/instagram-new.webp" type="image/webp" />
+              <img
+                class="footer-social-img img-ig"
+                width="29"
+                height="29"
+                src="/assets/icons/instagram-new.png"
+                alt="Instagram"
+              />
+            </picture>
+          </a>
+          <a
+            class="footer-social-link"
+            href="mailto:idontknowaman@gmail.com"
+            aria-label="Gmail"
+          >
+            <img
+              class="footer-social-img img-gmail"
+              width="48"
+              height="48"
+              src="/assets/icons/gmail-new.png"
+              alt="Email Support"
+            />
+          </a>
+        </div>
+        <a
+          href="https://www.producthunt.com/products/flipp-3?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-flipp-3"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="product-hunt-badge footer-ph-badge"
+        >
+          <img
+            src="/assets/icons/producthunt-featured.svg"
+            alt="Flipp - Private PDF Tools That Never Upload Your Files | Product Hunt"
+          />
+        </a>
+        <div class="footer-copy">@unfollowaman</div>
+      </div>
+    </footer>
     <script src="/js/header-nav.js" defer></script>
   </body>
 </html>

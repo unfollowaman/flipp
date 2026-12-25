@@ -450,6 +450,35 @@ let dragSrcCard = null;
 let initialTouchY = 0;
 let initialTouchX = 0;
 let lastTouchTarget = null;
+let touchHoldTimer = null;
+let touchHoldPendingCard = null;
+let touchDragActive = false;
+
+const TOUCH_HOLD_DELAY_MS = 250;
+const TOUCH_MOVE_CANCEL_PX = 8;
+
+function cancelTouchHold() {
+  if (touchHoldTimer !== null) {
+    clearTimeout(touchHoldTimer);
+    touchHoldTimer = null;
+  }
+  touchHoldPendingCard = null;
+}
+
+function resetTouchDragState() {
+  cancelTouchHold();
+  if (dragSrcCard) {
+    dragSrcCard.classList.remove("dragging");
+    dragSrcCard.style.transform = "";
+    dragSrcCard.style.zIndex = "";
+  }
+  if (lastTouchTarget) {
+    lastTouchTarget.classList.remove("drag-target");
+  }
+  dragSrcCard = null;
+  lastTouchTarget = null;
+  touchDragActive = false;
+}
 
 export function setupDragReorder(card, onReorder) {
   setupTouchDragReorder(card, onReorder);
@@ -457,33 +486,67 @@ export function setupDragReorder(card, onReorder) {
 }
 
 function setupTouchDragReorder(card, onReorder) {
-  // Mobile touch support
+  // Mobile touch support: press-and-hold activates drag so normal swipes always scroll
   card.addEventListener(
     "touchstart",
     (e) => {
-      if (e.target.closest(".img-thumb-remove")) return;
-      const currentCard = e.target.closest(".img-thumb-card");
+      if (e.target && e.target.closest(".img-thumb-remove")) return;
+      if (!e.touches || e.touches.length !== 1) return;
+      const currentCard = e.target && e.target.closest(".img-thumb-card");
       if (!currentCard) return;
-      dragSrcCard = currentCard;
+
+      resetTouchDragState();
+
       const touch = e.touches[0];
       initialTouchX = touch.clientX;
       initialTouchY = touch.clientY;
+      touchHoldPendingCard = currentCard;
 
-      currentCard.classList.add("dragging");
-      currentCard.style.zIndex = "1000";
+      touchHoldTimer = setTimeout(() => {
+        if (touchHoldPendingCard !== currentCard) return;
+        touchHoldTimer = null;
+        touchHoldPendingCard = null;
+        touchDragActive = true;
+        dragSrcCard = currentCard;
+        currentCard.classList.add("dragging");
+        currentCard.style.zIndex = "1000";
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          try {
+            navigator.vibrate(12);
+          } catch (_) {
+            // Ignore vibration restrictions
+          }
+        }
+      }, TOUCH_HOLD_DELAY_MS);
     },
-    { passive: false },
+    { passive: true },
   );
 
   card.addEventListener(
     "touchmove",
     (e) => {
-      if (!dragSrcCard) return;
-      e.preventDefault();
-      const touch = e.touches[0];
+      if (!e.touches || e.touches.length !== 1) {
+        if (touchDragActive) resetTouchDragState();
+        else cancelTouchHold();
+        return;
+      }
 
+      const touch = e.touches[0];
       const deltaX = touch.clientX - initialTouchX;
       const deltaY = touch.clientY - initialTouchY;
+
+      if (!touchDragActive) {
+        if (touchHoldPendingCard && Math.hypot(deltaX, deltaY) > TOUCH_MOVE_CANCEL_PX) {
+          cancelTouchHold();
+        }
+        return;
+      }
+
+      if (!dragSrcCard) return;
+      if (typeof e.preventDefault === "function") {
+        e.preventDefault();
+      }
+
       dragSrcCard.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
 
       dragSrcCard.style.visibility = "hidden";
@@ -508,8 +571,10 @@ function setupTouchDragReorder(card, onReorder) {
 
   card.addEventListener(
     "touchend",
-    (e) => {
-      if (!dragSrcCard) return;
+    () => {
+      cancelTouchHold();
+      if (!touchDragActive || !dragSrcCard) return;
+
       dragSrcCard.classList.remove("dragging");
       dragSrcCard.style.transform = "";
       dragSrcCard.style.zIndex = "";
@@ -521,8 +586,17 @@ function setupTouchDragReorder(card, onReorder) {
 
       dragSrcCard = null;
       lastTouchTarget = null;
+      touchDragActive = false;
     },
-    { passive: false },
+    { passive: true },
+  );
+
+  card.addEventListener(
+    "touchcancel",
+    () => {
+      resetTouchDragState();
+    },
+    { passive: true },
   );
 }
 
@@ -539,6 +613,9 @@ function setupMouseDragReorder(card, onReorder) {
     if (card.parentElement) {
       const active = card.parentElement.querySelector(".drag-target");
       if (active) active.classList.remove("drag-target");
+    }
+    if (dragSrcCard === card) {
+      dragSrcCard = null;
     }
   });
 

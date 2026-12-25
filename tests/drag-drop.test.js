@@ -155,8 +155,14 @@ const evaluateCode = `
   };
 
   const setTimeout = (cb, delay) => {
-    timeouts.push({ cb, delay });
+    const entry = { cb, delay, cleared: false };
+    timeouts.push(entry);
     return timeouts.length;
+  };
+  const clearTimeout = (id) => {
+    if (typeof id === 'number' && timeouts[id - 1]) {
+      timeouts[id - 1].cleared = true;
+    }
   };
 
   ${src}
@@ -752,6 +758,7 @@ test('setupDragReorder', async (t) => {
     assert.ok(card.listeners['touchstart']);
     assert.ok(card.listeners['touchmove']);
     assert.ok(card.listeners['touchend']);
+    assert.ok(card.listeners['touchcancel']);
     assert.ok(card.listeners['dragstart']);
     assert.ok(card.listeners['dragend']);
     assert.ok(card.listeners['dragover']);
@@ -783,11 +790,45 @@ test('setupDragReorder', async (t) => {
     assert.strictEqual(card2.classList.contains('drag-target'), false);
   });
 
-  await t.test('touch drag handlers update touch styling and reorder upon drop', () => {
+  await t.test('touch swipe cancels drag intent so vertical scrolling is not blocked', () => {
+    resetDOM();
+    const card1 = createCardMock();
+    setupDragReorder(card1, () => {});
+
+    card1.dispatchEvent('touchstart', {
+      target: card1,
+      touches: [{ clientX: 10, clientY: 20 }]
+    });
+
+    // Not dragging immediately on touchstart
+    assert.strictEqual(card1.classList.contains('dragging'), false);
+
+    const { timeouts } = getDOMState();
+    assert.strictEqual(timeouts.length, 1);
+    assert.strictEqual(timeouts[0].delay, 250);
+
+    // Move > 8px vertically (scroll gesture) before hold delay expires
+    let preventDefaultCalled = false;
+    card1.dispatchEvent('touchmove', {
+      touches: [{ clientX: 10, clientY: 45 }],
+      preventDefault: () => { preventDefaultCalled = true; }
+    });
+
+    assert.strictEqual(preventDefaultCalled, false, 'Scroll swipe must not call preventDefault');
+    assert.strictEqual(timeouts[0].cleared, true, 'Hold timer must be cleared on scroll swipe');
+
+    // Even if timer fires, card must stay non-dragging
+    timeouts[0].cb();
+    assert.strictEqual(card1.classList.contains('dragging'), false);
+
+    card1.dispatchEvent('touchend');
+  });
+
+  await t.test('touch press-and-hold activates drag and resets cleanly on touchend', () => {
+    resetDOM();
     const card1 = createCardMock();
     const card2 = createCardMock();
     let cards = [card1, card2];
-    let reorderCalls = 0;
 
     const parent = {
       querySelectorAll: (sel) => sel === '.img-thumb-card' ? cards : []
@@ -795,34 +836,29 @@ test('setupDragReorder', async (t) => {
     card1.parentElement = parent;
     card2.parentElement = parent;
 
-    card1.after = (node) => {
-      cards = [card2, node];
-    };
-    card1.before = (node) => {
-      cards = [node, card2];
-    };
-    card2.after = (node) => {
-      cards = [card1, node];
-    };
-    card2.before = (node) => {
-      cards = [node, card1];
-    };
+    setupDragReorder(card1, () => {});
+    setupDragReorder(card2, () => {});
 
-    setupDragReorder(card1, () => { reorderCalls++; });
-    setupDragReorder(card2, () => { reorderCalls++; });
-
-    // Simulate touch start on card1
+    // Simulate press-and-hold on card1
     card1.dispatchEvent('touchstart', {
       target: card1,
       touches: [{ clientX: 10, clientY: 20 }]
     });
+    assert.strictEqual(card1.classList.contains('dragging'), false);
+
+    const { timeouts } = getDOMState();
+    const holdTimeout = timeouts[timeouts.length - 1];
+    assert.strictEqual(holdTimeout.delay, 250);
+    holdTimeout.cb();
+
     assert.strictEqual(card1.classList.contains('dragging'), true);
     assert.strictEqual(card1.style.zIndex, '1000');
 
-    // Simulate touch end (drop target is set in lastTouchTarget logic)
+    // Simulate touch end
     card1.dispatchEvent('touchend');
     assert.strictEqual(card1.classList.contains('dragging'), false);
     assert.strictEqual(card1.style.zIndex, '');
+    assert.strictEqual(card1.style.transform, '');
   });
 });
 
