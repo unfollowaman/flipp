@@ -35,6 +35,7 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
   max-width: 100%;
+  font-family: var(--font-body);
 }
 body {
   font-family: var(--font-body);
@@ -51,10 +52,15 @@ a {
 a, button, input, textarea, select, [role="button"], label {
   -webkit-tap-highlight-color: transparent;
 }
-button {
-  font-family: inherit;
-}
-textarea {
+button,
+input,
+textarea,
+select,
+optgroup,
+code,
+pre,
+kbd,
+samp {
   font-family: inherit;
 }
 .text-pdf-input {
@@ -1650,7 +1656,7 @@ Results ============================== */
   border: none;
   outline: none;
   background: transparent;
-  font-family: "Poppins", "Anek Devanagari", sans-serif;
+  font-family: "Bricolage Grotesque", "Anek Devanagari", sans-serif;
   font-size: 14px;
   line-height: 1.6;
   color: var(--black);
