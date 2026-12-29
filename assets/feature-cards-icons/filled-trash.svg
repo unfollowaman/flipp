@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+
+  <defs>
+    <linearGradient id="glassFill" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.31"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.54"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="accentOnGlass" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="accentStandalone" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M9.5 6 H38.5 C39.5 6 40.2 6.8 40 7.8 L36.2 38.8 C35.9 40.7 34.3 42 32.4 42 H15.6 C13.7 42 12.1 40.7 11.8 38.8 L8 7.8 C7.8 6.8 8.5 6 9.5 6 Z" fill="url(#glassFill)"/>
+  <path d="M9.5 6.5 H38.5 C39.2 6.5 39.7 7 39.5 7.7 L35.7 38.7 C35.4 40.3 34 41.5 32.4 41.5 H15.6 C14 41.5 12.6 40.3 12.3 38.7 L8.5 7.7 C8.3 7 8.8 6.5 9.5 6.5 Z" fill="none" stroke="url(#glassRim)" stroke-width="1"/>
+  <path d="M25.2 12.8 L30.2 12 L33.2 14.5 L31.2 18 L26.4 17.6 L24.6 14.8 Z" fill="url(#accentOnGlass)"/>
+  <path d="M18.6 17.2 L21.4 17.6 L22.6 21.6 L27.6 22 L31.6 23.4 L29.8 30.2 L24.8 32.8 L18 31.6 L15.4 25.8 L16.2 20.6 Z" fill="url(#accentOnGlass)"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+
+  <defs>
+    <linearGradient id="glassFill" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.31"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.54"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="accentOnGlass" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="accentStandalone" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+
+  <defs>
+    <linearGradient id="reoH" x1="4" y1="22" x2="44" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.56"/>
+      <stop offset="38%" stop-color="#ffffff" stop-opacity="0.33"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="reoArrow" x1="24" y1="8" x2="44" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.31"/>
+    </linearGradient>
+    <linearGradient id="reoRim" x1="4" y1="22" x2="44" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.50"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="16" height="8" rx="4" fill="url(#reoH)"/>
+  <rect x="4.5" y="8.5" width="15" height="7" rx="3.5" fill="none" stroke="url(#reoRim)" stroke-width="1"/>
+  <rect x="4" y="20" width="16" height="8" rx="4" fill="url(#reoH)"/>
+  <rect x="4.5" y="20.5" width="15" height="7" rx="3.5" fill="none" stroke="url(#reoRim)" stroke-width="1"/>
+  <rect x="4" y="32" width="16" height="8" rx="4" fill="url(#reoH)"/>
+  <rect x="4.5" y="32.5" width="15" height="7" rx="3.5" fill="none" stroke="url(#reoRim)" stroke-width="1"/>
+  <path d="M24.2 10.6 L30.8 4.2 C31.4 3.6 32.3 4.0 32.3 4.9 V8.0 H35.6 A8.2 8.2 0 0 1 43.8 16.2 V31.8 A8.2 8.2 0 0 1 35.6 40.0 H26.8 A3.0 3.0 0 0 1 26.8 34.0 H35.4 A2.6 2.6 0 0 0 38.0 31.4 V16.6 A2.6 2.6 0 0 0 35.4 14.0 H32.3 V17.1 C32.3 18.0 31.4 18.4 30.8 17.8 L24.2 11.4 C23.9 11.2 23.9 10.8 24.2 10.6 Z" fill="url(#reoArrow)"/>
+  <path d="M24.6 11.0 L31.2 4.6 C31.5 4.3 31.8 4.5 31.8 4.9 V8.5 H35.6 A7.7 7.7 0 0 1 43.3 16.2 V31.8 A7.7 7.7 0 0 1 35.6 39.5 H26.8 A2.5 2.5 0 0 1 26.8 34.5 H35.4 A3.1 3.1 0 0 0 38.5 31.4 V16.6 A3.1 3.1 0 0 0 35.4 13.5 H31.8 V17.1 C31.8 17.5 31.5 17.7 31.2 17.4 Z" fill="none" stroke="url(#reoRim)" stroke-width="1"/>
+</svg>

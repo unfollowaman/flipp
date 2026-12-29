@@ -56,97 +56,97 @@ const TOOL_META = {
   'pdf-to-word': {
     desc: 'Convert PDF to editable DOCX',
     keywords: 'docx word document ocr',
-    icon: 'document.png',
+    icon: 'document.svg',
     next: ['compress-pdf', 'edit-pdf', 'sign-pdf']
   },
   'pdf-to-text': {
     desc: 'Extract plain text & Hindi OCR',
     keywords: 'txt extract copy ocr',
-    icon: 'paste-as-text.png',
+    icon: 'paste-as-text.svg',
     next: ['text-to-pdf', 'pdf-to-word', 'compress-pdf']
   },
   'pdf-to-png': {
     desc: 'Export pages as PNG images',
     keywords: 'image picture photo export',
-    icon: 'image.png',
+    icon: 'image.svg',
     next: ['images-to-pdf', 'split-pdf', 'compress-pdf']
   },
   'images-to-pdf': {
     desc: 'Combine JPG & PNG into PDF',
     keywords: 'jpg png photo combine',
-    icon: 'pdf-2.png',
+    icon: 'pdf-2.svg',
     next: ['compress-pdf', 'merge-pdf', 'rearrange-pdf']
   },
   'text-to-pdf': {
     desc: 'Turn plain text into a PDF',
     keywords: 'txt write notes',
-    icon: 'document.png',
+    icon: 'document.svg',
     next: ['add-page-numbers', 'protect-pdf', 'sign-pdf']
   },
   'merge-pdf': {
     desc: 'Combine multiple PDFs into one',
     keywords: 'combine join append',
-    icon: 'merge-horizontal.png',
+    icon: 'merge-horizontal.svg',
     next: ['compress-pdf', 'rearrange-pdf', 'add-page-numbers']
   },
   'split-pdf': {
     desc: 'Extract a range of pages',
     keywords: 'separate extract slice',
-    icon: 'split-horizontal.png',
+    icon: 'split-horizontal.svg',
     next: ['merge-pdf', 'delete-pdf-pages', 'compress-pdf']
   },
   'compress-pdf': {
     desc: 'Shrink file size locally',
     keywords: 'reduce size optimize shrink',
-    icon: 'compress.png',
+    icon: 'compress.svg',
     next: ['protect-pdf', 'sign-pdf', 'merge-pdf']
   },
   'delete-pdf-pages': {
     desc: 'Remove unwanted PDF pages',
     keywords: 'remove erase trim',
-    icon: 'filled-trash.png',
+    icon: 'filled-trash.svg',
     next: ['rearrange-pdf', 'compress-pdf', 'split-pdf']
   },
   'rearrange-pdf': {
     desc: 'Drag and reorder pages',
     keywords: 'sort organize move order',
-    icon: 'reorder.png',
+    icon: 'reorder.svg',
     next: ['add-page-numbers', 'compress-pdf', 'merge-pdf']
   },
   'edit-pdf': {
     desc: 'Add text, shapes & markup',
     keywords: 'annotate draw highlight',
-    icon: 'document.png',
+    icon: 'document.svg',
     next: ['sign-pdf', 'add-watermark', 'compress-pdf']
   },
   'sign-pdf': {
     desc: 'Draw or type your signature',
     keywords: 'signature esign autograph',
-    icon: 'signing-a-document.png',
+    icon: 'signing-a-document.svg',
     next: ['protect-pdf', 'compress-pdf', 'add-watermark']
   },
   'add-watermark': {
     desc: 'Stamp text or image overlays',
     keywords: 'stamp confidential logo',
-    icon: 'rubber-stamp.png',
+    icon: 'rubber-stamp.svg',
     next: ['protect-pdf', 'compress-pdf', 'sign-pdf']
   },
   'add-page-numbers': {
     desc: 'Number pages automatically',
     keywords: 'paginate footer header',
-    icon: '1-key.png',
+    icon: '1-key.svg',
     next: ['compress-pdf', 'protect-pdf', 'merge-pdf']
   },
   'protect-pdf': {
     desc: 'Encrypt PDF with a password',
     keywords: 'lock password encrypt secure',
-    icon: 'lock.png',
+    icon: 'lock.svg',
     next: ['compress-pdf', 'sign-pdf', 'unlock-pdf']
   },
   'unlock-pdf': {
     desc: 'Remove password restrictions',
     keywords: 'decrypt unprotect open',
-    icon: 'unlock-pdf.png',
+    icon: 'unlock-pdf.svg',
     next: ['edit-pdf', 'merge-pdf', 'compress-pdf']
   }
 };

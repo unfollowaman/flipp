@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+
+  <defs>
+    <linearGradient id="glassFill" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.31"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.54"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="accentOnGlass" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="accentStandalone" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+
+  <defs>
+    <linearGradient id="stmpFill" x1="6" y1="4" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.33"/>
+    </linearGradient>
+    <linearGradient id="stmpPad" x1="6" y1="38" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+  <path d="M24 4 A9.8 9.8 0 0 0 16.5 20.1 C17.9 21.6 18.0 23.5 18.0 26.2 C18.0 29.0 16.5 30.2 12.5 30.6 L8.0 31.1 A4.2 4.2 0 0 0 4 35.3 V38.0 H44 V35.3 A4.2 4.2 0 0 0 40 31.1 L35.5 30.6 C31.5 30.2 30.0 29.0 30.0 26.2 C30.0 23.5 30.1 21.6 31.5 20.1 A9.8 9.8 0 0 0 24 4 Z" fill="url(#stmpFill)"/>
+  <path d="M24 4.5 A9.3 9.3 0 0 0 16.9 19.7 C18.4 21.3 18.5 23.3 18.5 26.2 C18.5 29.3 16.8 30.7 12.5 31.1 L8.0 31.6 A3.7 3.7 0 0 0 4.5 35.3 V37.5 H43.5 V35.3 A3.7 3.7 0 0 0 40 31.6 L35.5 31.1 C31.2 30.7 29.5 29.3 29.5 26.2 C29.5 23.3 29.6 21.3 31.1 19.7 A9.3 9.3 0 0 0 24 4.5 Z" fill="none" stroke="url(#glassRim)" stroke-width="1"/>
+  <path d="M6 38 H42 V41.8 A2.2 2.2 0 0 1 39.8 44 H8.2 A2.2 2.2 0 0 1 6 41.8 Z" fill="url(#stmpPad)"/>
+</svg>

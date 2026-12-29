@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+
+  <defs>
+    <linearGradient id="glassFill" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.60"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.31"/>
+    </linearGradient>
+    <linearGradient id="glassRim" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.54"/>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="accentOnGlass" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="accentStandalone" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.86"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+  <defs>
+    <mask id="docMask">
+      <rect x="0" y="0" width="48" height="48" fill="white"/>
+      <path d="M43.0 14.3 C45.0 14.3 46.0 16.3 44.8 18.2 L34.5 30.5 C31.2 34.4 27.6 37.6 24.2 37.6 C22.5 37.6 22.0 35.8 22.5 33.2 C23.2 29.8 26.8 26.2 31.2 21.8 L39.8 15.0 C40.9 14.4 42.0 14.3 43.0 14.3 Z" fill="black"/>
+      <path d="M35.8 18.2 C33.2 16.2 29.2 17.5 27.4 22.2" fill="none" stroke="black" stroke-width="4.4" stroke-linecap="round"/>
+    </mask>
+    <linearGradient id="signDocFill" x1="4" y1="6" x2="36" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="signRim" x1="4" y1="14" x2="35" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="signPen" x1="22" y1="16" x2="45" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.56"/>
+    </linearGradient>
+    <linearGradient id="signWing" x1="26" y1="16" x2="36" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.77"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.69"/>
+    </linearGradient>
+  </defs>
+  <g mask="url(#docMask)">
+    <path d="M12 6 H31.5 A4.5 4.5 0 0 1 36 10.5 V37.5 A4.5 4.5 0 0 1 31.5 42 H8.5 A4.5 4.5 0 0 1 4 37.5 V14 Z" fill="url(#signDocFill)"/>
+    <path d="M12.2 6.5 H31.5 A4 4 0 0 1 35.5 10.5 V37.5 A4 4 0 0 1 31.5 41.5 H8.5 A4 4 0 0 1 4.5 37.5 V14.2 Z" fill="none" stroke="url(#signRim)" stroke-width="1"/>
+    <path d="M12 6 V12.5 A1.5 1.5 0 0 1 10.5 14 H4 Z" fill="url(#accentOnGlass)"/>
+    <rect x="10" y="18" width="12.5" height="3.8" rx="1.9" fill="url(#accentOnGlass)"/>
+    <rect x="10" y="26" width="10.5" height="3.8" rx="1.9" fill="url(#accentOnGlass)"/>
+    <rect x="10" y="34" width="7.5" height="3.8" rx="1.9" fill="url(#accentOnGlass)"/>
+  </g>
+  <path d="M43.0 14.3 C45.0 14.3 46.0 16.3 44.8 18.2 L34.5 30.5 C31.2 34.4 27.6 37.6 24.2 37.6 C22.5 37.6 22.0 35.8 22.5 33.2 C23.2 29.8 26.8 26.2 31.2 21.8 L39.8 15.0 C40.9 14.4 42.0 14.3 43.0 14.3 Z" fill="url(#signPen)"/>
+  <path d="M35.8 18.2 C33.2 16.2 29.2 17.5 27.4 22.2" fill="none" stroke="url(#signWing)" stroke-width="4.4" stroke-linecap="round"/>
+</svg>
