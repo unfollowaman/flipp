@@ -238,3 +238,209 @@ test('renderHeaderToolsNav safely escapes dynamic text content against XSS', () 
   assert.strictEqual(links[0].textContent, '<img src=x onerror=alert(1)>');
   assert.strictEqual(links[0].innerHTML, '');
 });
+
+function createDrawerMockDOM(opts = {}) {
+  const allElements = [];
+
+  function createEl(tag) {
+    const attrs = new Map();
+    const listeners = new Map();
+    const classes = new Set();
+    const children = [];
+    let hiddenVal = false;
+    let valueVal = '';
+    let textContentVal = '';
+
+    const el = {
+      tagName: tag.toUpperCase(),
+      id: '',
+      dataset: {},
+      children,
+      style: {},
+      classList: {
+        add(...names) { names.forEach(n => classes.add(n)); },
+        remove(...names) { names.forEach(n => classes.delete(n)); },
+        toggle(name, force) {
+          if (force === undefined) {
+            if (classes.has(name)) { classes.delete(name); return false; }
+            classes.add(name); return true;
+          }
+          if (force) classes.add(name);
+          else classes.delete(name);
+          return force;
+        },
+        contains(name) { return classes.has(name); }
+      },
+      get className() { return Array.from(classes).join(' '); },
+      set className(val) {
+        classes.clear();
+        String(val).split(/\s+/).filter(Boolean).forEach(n => classes.add(n));
+      },
+      get hidden() { return hiddenVal; },
+      set hidden(val) { hiddenVal = Boolean(val); },
+      get value() { return valueVal; },
+      set value(val) { valueVal = String(val); },
+      get textContent() { return textContentVal; },
+      set textContent(val) {
+        textContentVal = String(val);
+        if (textContentVal === '') children.length = 0;
+      },
+      setAttribute(name, val) { attrs.set(name, String(val)); },
+      getAttribute(name) { return attrs.has(name) ? attrs.get(name) : null; },
+      appendChild(child) {
+        child.parentNode = el;
+        children.push(child);
+        return child;
+      },
+      insertBefore(newChild, refChild) {
+        newChild.parentNode = el;
+        const idx = children.indexOf(refChild);
+        if (idx >= 0) children.splice(idx, 0, newChild);
+        else children.push(newChild);
+        return newChild;
+      },
+      addEventListener(type, fn) {
+        if (!listeners.has(type)) listeners.set(type, []);
+        listeners.get(type).push(fn);
+      },
+      dispatchEvent(type, eventObj = {}) {
+        const list = listeners.get(type) || [];
+        list.forEach(fn => fn({ target: el, stopPropagation() {}, ...eventObj }));
+      },
+      focus() {},
+      contains(target) {
+        if (target === el) return true;
+        return children.some(c => c.contains && c.contains(target));
+      },
+      querySelector(sel) {
+        return el.querySelectorAll(sel)[0] || null;
+      },
+      querySelectorAll(sel) {
+        const matches = [];
+        const walk = (node) => {
+          for (const child of node.children || []) {
+            if (sel.startsWith('.') && child.classList && child.classList.contains(sel.slice(1))) {
+              matches.push(child);
+            } else if (sel === 'a.logo' && child.tagName === 'A' && child.classList.contains('logo')) {
+              matches.push(child);
+            }
+            walk(child);
+          }
+        };
+        walk(el);
+        return matches;
+      }
+    };
+
+    allElements.push(el);
+    return el;
+  }
+
+  const body = createEl('body');
+  const navbar = createEl('nav');
+  navbar.className = 'navbar';
+  const logo = createEl('a');
+  logo.className = 'logo';
+  logo.setAttribute('href', opts.logoHref || '../../');
+  const navEnd = createEl('div');
+  navEnd.className = 'nav-end';
+  navbar.appendChild(logo);
+  navbar.appendChild(navEnd);
+  body.appendChild(navbar);
+
+  const mockDocument = {
+    readyState: 'complete',
+    body,
+    createElement: createEl,
+    createElementNS: (_ns, tag) => createEl(tag),
+    querySelector(sel) {
+      if (sel === '.navbar') return navbar;
+      if (sel === 'a.logo') return logo;
+      return null;
+    },
+    getElementById(id) {
+      return allElements.find(el => el.id === id) || null;
+    },
+    addEventListener() {}
+  };
+
+  const mockWindow = {
+    location: { pathname: opts.pathname || '/' },
+    matchMedia: () => ({ matches: true })
+  };
+
+  return { mockDocument, mockWindow };
+}
+
+test('TOOL_GROUPS and TOOL_META cover all 16 PDF_TOOLS with icons and ranked search', () => {
+  const fn = new Function(`
+    ${src}
+    return { PDF_TOOLS, TOOL_GROUPS, TOOL_META, searchToolsRanked };
+  `);
+  const { PDF_TOOLS, TOOL_GROUPS, TOOL_META, searchToolsRanked } = fn();
+
+  assert.strictEqual(TOOL_GROUPS.length, 4);
+  const groupedIds = TOOL_GROUPS.flatMap(g => g.ids);
+  assert.strictEqual(groupedIds.length, 16);
+  PDF_TOOLS.forEach(tool => {
+    assert.ok(groupedIds.includes(tool.id), `${tool.id} should belong to a category group`);
+    assert.ok(TOOL_META[tool.id] && TOOL_META[tool.id].desc, `${tool.id} should have a concise description`);
+    assert.ok(TOOL_META[tool.id] && TOOL_META[tool.id].icon, `${tool.id} should have a tool icon`);
+  });
+
+  const wordMatches = searchToolsRanked('word');
+  assert.strictEqual(wordMatches[0].tool.id, 'pdf-to-word');
+});
+
+test('Mobile drawer renders Quick Access tiles, category tabs, and ranked search filtering', () => {
+  const { mockDocument, mockWindow } = createDrawerMockDOM({
+    logoHref: '../../',
+    pathname: '/tools/merge-pdf/'
+  });
+
+  const fn = new Function('document', 'window', `
+    ${src}
+    return { renderToolsDropdownAndDrawer };
+  `);
+  const { renderToolsDropdownAndDrawer } = fn(mockDocument, mockWindow);
+  renderToolsDropdownAndDrawer();
+
+  const drawer = mockDocument.getElementById('mobile-nav-drawer');
+  assert.ok(drawer, 'Mobile drawer should be rendered');
+
+  const quickTiles = drawer.querySelectorAll('.mobile-quick-tile');
+  assert.strictEqual(quickTiles.length, 4);
+
+  const tabs = drawer.querySelectorAll('.mobile-cat-tab');
+  assert.strictEqual(tabs.length, 4);
+
+  // Organize (index 1) should auto-select on /tools/merge-pdf/
+  assert.strictEqual(tabs[0].getAttribute('aria-selected'), 'false');
+  assert.strictEqual(tabs[1].getAttribute('aria-selected'), 'true');
+
+  // Clicking Convert (index 0) switches panel and updates aria-selected
+  tabs[0].dispatchEvent('click');
+  assert.strictEqual(tabs[0].getAttribute('aria-selected'), 'true');
+  assert.strictEqual(tabs[1].getAttribute('aria-selected'), 'false');
+
+  // Live search hides Quick Access + Browse and displays ranked matches
+  const searchInput = mockDocument.getElementById('mobile-drawer-search');
+  const quickSection = drawer.querySelector('.mobile-quick-section');
+  const browseSection = drawer.querySelector('.mobile-browse-section');
+  const searchResults = drawer.querySelector('.mobile-search-results');
+
+  searchInput.value = 'word';
+  searchInput.dispatchEvent('input');
+  assert.strictEqual(quickSection.hidden, true);
+  assert.strictEqual(browseSection.hidden, true);
+  assert.strictEqual(searchResults.hidden, false);
+  const rows = searchResults.querySelectorAll('.mobile-tool-row');
+  assert.strictEqual(rows[0].querySelector('.mobile-tool-row-name').textContent, 'PDF to Word');
+
+  const clearBtn = drawer.querySelector('.mobile-drawer-search-clear');
+  clearBtn.dispatchEvent('click');
+  assert.strictEqual(searchInput.value, '');
+  assert.strictEqual(quickSection.hidden, false);
+  assert.strictEqual(browseSection.hidden, false);
+  assert.strictEqual(searchResults.hidden, true);
+});
