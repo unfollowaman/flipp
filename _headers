@@ -1,5 +1,5 @@
 # Cloudflare Pages configuration rules.
-/css/styles.css
+/css/*
   Cache-Control: public, max-age=31536000, immutable
 
 /js/*

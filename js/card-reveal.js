@@ -24,15 +24,37 @@
     });
     var expected = 1 + animatedElements.length;
     var finished = 0;
-    card.addEventListener('animationend', function onEnd(e) {
+    var done = false;
+    function settle() {
+      if (done) return;
+      done = true;
+      card.removeEventListener('animationend', onEnd);
+      card.classList.add('is-settled');
+    }
+    function onEnd(e) {
       if (e.animationName !== 'card-unfold' && e.animationName !== 'card-el-unfold') return;
       finished++;
       if (finished >= expected) {
-        card.removeEventListener('animationend', onEnd);
-        card.classList.add('is-settled');
+        settle();
       }
-    });
+    }
+    card.addEventListener('animationend', onEnd);
+    setTimeout(settle, 750);
   }
+
+  var viewportCutoff = (window.innerHeight || document.documentElement.clientHeight || 900) * 0.98;
+  var belowFoldCards = [];
+
+  cards.forEach(function (card) {
+    var rect = card.getBoundingClientRect();
+    if (rect.top < viewportCutoff) {
+      showInstantly(card);
+    } else {
+      belowFoldCards.push(card);
+    }
+  });
+
+  if (!belowFoldCards.length) return;
 
   var observer = new IntersectionObserver(function (entries) {
     var visible = entries
@@ -43,12 +65,13 @@
       });
     visible.forEach(function (en, i) {
       var card = en.target;
-      card.style.setProperty('--card-delay', (Math.min(i, 4) * 90) + 'ms');
+      card.style.setProperty('--card-delay', (Math.min(i, 3) * 45) + 'ms');
       watchSettle(card);
       card.classList.add('is-visible');
       observer.unobserve(card);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
 
-  cards.forEach(function (card) { observer.observe(card); });
+  belowFoldCards.forEach(function (card) { observer.observe(card); });
 })();
+

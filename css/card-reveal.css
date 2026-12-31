@@ -2,12 +2,12 @@
 .card-reveal-ready :is(.tool-card, .blog-card):not(.is-visible) {
   opacity: 0;
   transform-origin: 50% 100%;
-  transform: perspective(1400px) rotateX(22deg) translateY(48px) scale(0.97);
+  transform: perspective(1400px) rotateX(12deg) translateY(24px) scale(0.985);
 }
 .card-reveal-ready :is(.tool-card, .blog-card):not(.is-visible) :is(.tool-card-icon-wrapper, .tool-card-badge, .tool-card-title, .tool-card-desc, .tool-card-arrow, .blog-card-icon, .blog-card-badge, .blog-card-title, .blog-card-desc, .blog-card-arrow) {
   opacity: 0;
   transform-origin: 50% 100%;
-  transform: perspective(900px) rotateX(35deg) translateY(28px) scale(0.94);
+  transform: perspective(900px) rotateX(16deg) translateY(14px) scale(0.97);
 }
 
 /* Disable existing hover transitions until the whole reveal has finished, otherwise the transition overrides the animation */
@@ -17,18 +17,18 @@
 }
 
 /* Per-element stagger offsets (added on top of the card's own --card-delay) */
-:is(.tool-card, .blog-card) :is(.tool-card-icon-wrapper, .blog-card-icon) { --el-delay: 100ms; }
-:is(.tool-card, .blog-card) :is(.tool-card-badge, .blog-card-badge) { --el-delay: 170ms; }
-:is(.tool-card, .blog-card) :is(.tool-card-title, .blog-card-title) { --el-delay: 240ms; }
-:is(.tool-card, .blog-card) :is(.tool-card-desc, .blog-card-desc) { --el-delay: 310ms; }
-:is(.tool-card, .blog-card) :is(.tool-card-arrow, .blog-card-arrow) { --el-delay: 380ms; }
+:is(.tool-card, .blog-card) :is(.tool-card-icon-wrapper, .blog-card-icon) { --el-delay: 25ms; }
+:is(.tool-card, .blog-card) :is(.tool-card-badge, .blog-card-badge) { --el-delay: 50ms; }
+:is(.tool-card, .blog-card) :is(.tool-card-title, .blog-card-title) { --el-delay: 75ms; }
+:is(.tool-card, .blog-card) :is(.tool-card-desc, .blog-card-desc) { --el-delay: 100ms; }
+:is(.tool-card, .blog-card) :is(.tool-card-arrow, .blog-card-arrow) { --el-delay: 120ms; }
 
 /* Card unfold (runs once when JS adds .is-visible). animation-fill-mode is backwards only, so after it ends the card returns to its natural state and the existing hover lift keeps working */
 .card-reveal-ready :is(.tool-card, .blog-card).is-visible {
   transform-origin: 50% 100%;
   animation:
-    card-fade 0.7s ease-out backwards,
-    card-unfold 1.1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    card-fade 0.28s ease-out backwards,
+    card-unfold 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: var(--card-delay, 0ms), var(--card-delay, 0ms);
 }
 
@@ -36,11 +36,17 @@
 .card-reveal-ready :is(.tool-card, .blog-card).is-visible :is(.tool-card-icon-wrapper, .tool-card-badge, .tool-card-title, .tool-card-desc, .tool-card-arrow, .blog-card-icon, .blog-card-badge, .blog-card-title, .blog-card-desc, .blog-card-arrow) {
   transform-origin: 50% 100%;
   animation:
-    card-el-fade 0.6s ease-out backwards,
-    card-el-unfold 0.95s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    card-el-fade 0.24s ease-out backwards,
+    card-el-unfold 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay:
     calc(var(--card-delay, 0ms) + var(--el-delay, 0ms)),
     calc(var(--card-delay, 0ms) + var(--el-delay, 0ms));
+}
+
+/* Settled / initial viewport cards must appear immediately without running reveal keyframes */
+.card-reveal-ready :is(.tool-card, .blog-card).is-settled,
+.card-reveal-ready :is(.tool-card, .blog-card).is-settled :is(.tool-card-icon-wrapper, .tool-card-badge, .tool-card-title, .tool-card-desc, .tool-card-arrow, .blog-card-icon, .blog-card-badge, .blog-card-title, .blog-card-desc, .blog-card-arrow) {
+  animation: none;
 }
 
 @keyframes card-fade {
@@ -48,7 +54,7 @@
   to { opacity: 1; }
 }
 @keyframes card-unfold {
-  from { transform: perspective(1400px) rotateX(22deg) translateY(48px) scale(0.97); }
+  from { transform: perspective(1400px) rotateX(12deg) translateY(24px) scale(0.985); }
   to { transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1); }
 }
 @keyframes card-el-fade {
@@ -56,7 +62,7 @@
   to { opacity: 1; }
 }
 @keyframes card-el-unfold {
-  from { transform: perspective(900px) rotateX(35deg) translateY(28px) scale(0.94); }
+  from { transform: perspective(900px) rotateX(16deg) translateY(14px) scale(0.97); }
   to { transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
 }
 

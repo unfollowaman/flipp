@@ -4,4 +4,12 @@ tests/
 .git/
 design-assets/
 website-favicons/
-
+assets/test.pdf
+artifacts/
+.aistudio/
+.agents/
+.jules/
+PDF_TO_TEXT_*.md
+CLOUDFLARE_DEPLOYMENT_AUDIT.md
+HOSTING.md
+PROJECT_CONTEXT.md
