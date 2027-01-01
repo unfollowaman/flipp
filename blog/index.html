@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- prettier-ignore -->
-    <title>PDF Guides & Tips — Flipp Blog</title>
+    <title>PDF Guides &amp; Field Notes — Flipp Editorial</title>
     <meta
       name="description"
-      content="Practical guides about PDF privacy, file conversion, and document management. Everything runs in your browser — no uploads, no accounts."
+      content="Practical guides on PDF privacy, zero-upload browser architecture, document security hygiene, and local workflows from Flipp Editorial."
     />
-    <meta property="og:title" content="PDF Guides & Tips — flipp Blog" />
+    <meta property="og:title" content="PDF Guides &amp; Field Notes — Flipp Editorial" />
     <meta
       property="og:description"
-      content="Practical guides about PDF privacy, file conversion, and document management. Everything runs in your browser — no uploads, no accounts."
+      content="Practical guides on PDF privacy, zero-upload browser architecture, document security hygiene, and local workflows from Flipp Editorial."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Flipp" />
@@ -21,32 +21,33 @@
       property="og:image"
       content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
     />
-        <meta
+    <meta
       property="og:image:secure_url"
       content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
     />
     <meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
+    <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PDF Guides & Tips — flipp Blog" />
-    <meta name="twitter:description" content="Practical guides about PDF privacy, file conversion, and document management. Everything runs in your browser — no uploads, no accounts." />
+    <meta name="twitter:title" content="PDF Guides &amp; Field Notes — Flipp Editorial" />
+    <meta
+      name="twitter:description"
+      content="Practical guides on PDF privacy, zero-upload browser architecture, document security hygiene, and local workflows."
+    />
     <meta
       name="twitter:image"
       content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
     />
     <meta name="twitter:site" content="@unfollowaman" />
     <link rel="canonical" href="https://tryflipp.pages.dev/blog/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM &amp; Agent Guide" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800;12..96,900&display=swap"
       as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
+      onload="this.onload = null; this.rel = 'stylesheet';"
     />
     <noscript
       ><link
@@ -60,17 +61,31 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="../css/fonts.css?v=4585cbc0" />
-    <link rel="stylesheet" href="../css/styles.css?v=b69524b3" />
+    <link rel="stylesheet" href="../css/fonts.css?v=4585cbc0" />
+    <link rel="stylesheet" href="../css/styles.css?v=9633a0f3" />
     <link rel="stylesheet" href="/css/card-reveal.css?v=96d7ae21" />
     <script>document.documentElement.classList.add('card-reveal-ready');setTimeout(function(){if(!window.__cardRevealLoaded){document.documentElement.classList.remove('card-reveal-ready');}},5000);</script>
+    <script type="application/ld+json">
+      {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Flipp PDF Guides & Field Notes",
+  "url": "https://tryflipp.pages.dev/blog/",
+  "description": "Practical guides on PDF privacy, zero-upload browser architecture, document security hygiene, and local workflows from Flipp Editorial.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flipp",
+    "url": "https://tryflipp.pages.dev/"
+  }
+}
+    </script>
   </head>
   <body>
     <nav class="navbar" aria-label="Main navigation">
       <a class="logo" href="../">Flipp</a><span class="pipe">|</span
       ><span class="tagline">file converter</span>
       <div class="nav-end">
-                <a
+        <a
           href="mailto:idontknowaman@gmail.com?subject=Flipp%20Feedback"
           target="_blank"
           rel="noopener noreferrer"
@@ -102,218 +117,312 @@
     </nav>
     <main class="tool-page-main blog-page">
       <div class="section-inner">
-        <header class="blog-post-header">
-          <h1>PDF Guides</h1>
+        <header class="blog-hub-header">
+          <div class="blog-hub-kicker">Flipp Editorial · 11 Practical Guides</div>
+          <h1>PDF Guides &amp; Field Notes</h1>
           <p>
-            Flipp publishes practical guides focused on document privacy and
-            local processing. We explain why uploading your sensitive files to
-            free online converters is dangerous, and how you can manage your
-            PDFs securely using client-side tools.
-          </p>
-          <p>
-            We cover everything from understanding the risks of server-side
-            processing to step-by-step guides for merging confidential files and
-            unlocking bank statements. Our goal is to empower you to handle your
-            digital documents without sacrificing your data.
+            Clear, technical write-ups on keeping sensitive documents off third-party servers, verifying browser-local privacy, and working faster with everyday PDFs.
           </p>
         </header>
-        <section class="blog-listing-grid">
-          <a class="tool-card blog-card blog-card-featured" href="../blog/no-uploads-to-any-server/">
-            <div class="blog-card-icon" style="background: var(--mint)">🔒</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--mint)">LATEST GUIDE</span>
-                <time class="blog-card-date" datetime="2026-09-29">September 29, 2026</time>
+
+        <section class="blog-editorial-grid" aria-label="Published guides">
+          <a class="blog-editorial-card blog-editorial-card-lead" href="../blog/no-uploads-to-any-server/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/no-uploads-to-any-server.svg"
+              alt="Illustration of a browser sandbox holding a PDF locally with outbound POST /upload requests blocked."
+              width="640"
+              height="360"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Architecture</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>Flipp Editorial</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-09-29">September 29, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">No Uploads to Any Server: Why Flipp Prioritizes Your Privacy</span>
-                <span class="blog-card-title-short">Zero Uploads, Total Privacy</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">No Uploads to Any Server: How Zero-Upload PDF Tools Actually Work</h2>
+              <p class="blog-editorial-card-desc">A clear walkthrough of the browser APIs—File, ArrayBuffer, and Blob—that keep your PDFs in local RAM from drop to download.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Read featured guide</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Discover why zero uploads means absolute privacy.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/secure-pdf-handling/">
-            <div class="blog-card-icon" style="background: var(--mint)">🛡️</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--mint)">SECURITY</span>
-                <time class="blog-card-date" datetime="2026-09-24">September 24, 2026</time>
+          <a class="blog-editorial-card" href="../blog/secure-pdf-handling/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/secure-pdf-handling.svg"
+              alt="Illustration of a redacted document beside a shield showing cleared author and metadata fields."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Security</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-09-24">September 24, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Secure PDF Handling: Protecting Your Digital Documents</span>
-                <span class="blog-card-title-short">Protecting Your Digital Documents</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Secure PDF Handling: A Practical Checklist Before You Hit Send</h2>
+              <p class="blog-editorial-card-desc">Hidden metadata, fake redaction boxes, and weak passwords leak more secrets than broken encryption. Here is how to prepare sensitive PDFs cleanly.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">How Flipp ensures that your PDFs remain completely secure.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/no-account-needed/">
-            <div class="blog-card-icon" style="background: var(--pink)">🆓</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--pink)">ACCESS</span>
-                <time class="blog-card-date" datetime="2026-09-18">September 18, 2026</time>
+          <a class="blog-editorial-card" href="../blog/no-account-needed/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/no-account-needed.svg"
+              alt="Illustration comparing a crossed-out sign-up form with an arrow pointing to an instant PDF drop zone."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Access</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-09-18">September 18, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">No Account Needed: Frictionless Document Tools</span>
-                <span class="blog-card-title-short">No Account, No Barriers</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">No Account Needed: Why Login Walls Undermine Simple PDF Tools</h2>
+              <p class="blog-editorial-card-desc">Creating an account to merge two PDFs introduces email correlation, subscription dark patterns, and zero extra utility for single-task workflows.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Read why we require no account to use our tools.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/server-side-vs-client-side-pdf-processing/">
-            <div class="blog-card-icon" style="background: var(--mint)">⚖️</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--mint)">COMPARE</span>
-                <time class="blog-card-date" datetime="2026-09-12">September 12, 2026</time>
+          <a class="blog-editorial-card" href="../blog/server-side-vs-client-side-pdf-processing/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/server-side-vs-client-side-pdf-processing.svg"
+              alt="Split comparison illustration pitting a remote server rack against a local browser sandbox."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Compare</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-09-12">September 12, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Server-side vs. Client-side PDF Processing: What It Means for Your Data</span>
-                <span class="blog-card-title-short">Server-Side vs. Client-Side PDFs</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Server-side vs. Client-side PDF Processing: What It Means for Your Data</h2>
+              <p class="blog-editorial-card-desc">A clear architectural comparison showing where processing happens, what crosses the wire, and how each model handles large files and offline access.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">How client-side tools work compared to server-side competitors.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/merge-confidential-pdf-documents-browser/">
-            <div class="blog-card-icon" style="background: var(--sky-blue)">🔗</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--sky-blue)">GUIDE</span>
-                <time class="blog-card-date" datetime="2026-09-06">September 6, 2026</time>
+          <a class="blog-editorial-card" href="../blog/merge-confidential-pdf-documents-browser/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/merge-confidential-pdf-documents-browser.svg"
+              alt="Illustration of two angled PDF pages combining neatly into a single multi-part merged document."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Guide</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-09-06">September 6, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">How to Merge Confidential PDF Documents Without Leaving Your Browser</span>
-                <span class="blog-card-title-short">Merge Confidential PDFs Safely</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">How to Merge Confidential PDF Documents Without Leaving Your Browser</h2>
+              <p class="blog-editorial-card-desc">Step-by-step instructions for combining legal contracts, tax packets, and medical forms cleanly in memory—preserving text and vector sharpness.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Merge sensitive PDF files securely on your device.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/local-processing/">
-            <div class="blog-card-icon" style="background: var(--yellow)">⚡</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--yellow)">SPEED</span>
-                <time class="blog-card-date" datetime="2026-08-31">August 31, 2026</time>
+          <a class="blog-editorial-card" href="../blog/local-processing/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/local-processing.svg"
+              alt="Illustration of a laptop housing a local RAM and CPU engine chip processing PDF documents."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Performance</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-08-31">August 31, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Local Processing: The Power of Browser-Based Tools</span>
-                <span class="blog-card-title-short">The Power of Local Processing</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Local Processing: Real-World Limits and Memory Tips for Browser PDFs</h2>
+              <p class="blog-editorial-card-desc">An honest look at how fast browser RAM and CPUs handle heavy PDFs—and practical guidelines for smooth editing on laptops and phones.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Process heavy PDF files locally on your device.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/remove-password-protection-pdf-locally/">
-            <div class="blog-card-icon" style="background: var(--pink)">🔓</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--pink)">GUIDE</span>
-                <time class="blog-card-date" datetime="2026-08-25">August 25, 2026</time>
+          <a class="blog-editorial-card" href="../blog/remove-password-protection-pdf-locally/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/remove-password-protection-pdf-locally.svg"
+              alt="Illustration of a password-protected document beside an open geometric padlock labeled LOCAL KEY."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Guide</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-08-25">August 25, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">How to Remove Password Protection from a PDF Without Uploading It Anywhere</span>
-                <span class="blog-card-title-short">Remove PDF Passwords Locally</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">How to Remove Password Protection from a PDF Without Uploading It Anywhere</h2>
+              <p class="blog-editorial-card-desc">A safe workflow for unlocking bank statements, payslips, and bills you legitimately own—without handing both file and password to a stranger.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">A practical guide to removing passwords from locked PDFs.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/free-pdf-tools-no-storage-verify/">
-            <div class="blog-card-icon" style="background: var(--yellow)">🕵️</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--yellow)">GUIDE</span>
-                <time class="blog-card-date" datetime="2026-08-19">August 19, 2026</time>
+          <a class="blog-editorial-card" href="../blog/free-pdf-tools-no-storage-verify/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/free-pdf-tools-no-storage-verify.svg"
+              alt="Illustration of browser DevTools Network tab showing zero outgoing PDF upload requests with a magnifying glass."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Verification</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-08-19">August 19, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Free PDF Tools That Don't Store Your Files — And How to Verify It</span>
-                <span class="blog-card-title-short">Verify Tools Don't Store Files</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Free PDF Tools That Don't Store Your Files — And How to Verify It</h2>
+              <p class="blog-editorial-card-desc">Stop relying on privacy badges. Use your browser DevTools Network tab in under 60 seconds to prove whether any web tool truly uploads your PDF.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Find truly private PDF tools and verify their claims.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/free-pdf-converters-privacy-risk/">
-            <div class="blog-card-icon" style="background: var(--yellow)">⚠️</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--yellow)">PRIVACY</span>
-                <time class="blog-card-date" datetime="2026-08-13">August 13, 2026</time>
+          <a class="blog-editorial-card" href="../blog/free-pdf-converters-privacy-risk/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/free-pdf-converters-privacy-risk.svg"
+              alt="Illustration of a warning prism leaking a copied file into access logs, ad profiles, and TLS termination."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Privacy</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-08-13">August 13, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Why Uploading Your PDFs to Free Converters is a Massive Privacy Risk</span>
-                <span class="blog-card-title-short">The Risk of Free Converters</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Why Uploading Your PDFs to Free Converters Is a Privacy Risk</h2>
+              <p class="blog-editorial-card-desc">Cloud PDF servers are expensive to run. Understanding their economics, TLS termination, and breach blast radius explains why local tools are safer.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Why client-side processing is safer for your documents.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/open-source/">
-            <div class="blog-card-icon" style="background: var(--sky-blue)">🌐</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--sky-blue)">OPEN SOURCE</span>
-                <time class="blog-card-date" datetime="2026-08-07">August 7, 2026</time>
+          <a class="blog-editorial-card" href="../blog/open-source/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/open-source.svg"
+              alt="Architecture diagram connecting an MIT LICENSE root node to pdf-lib, PDF.js, and JSZip modules."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Engineering</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-08-07">August 7, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Open Source: Built on Transparent Technologies</span>
-                <span class="blog-card-title-short">Built on Open Source</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Open Source: Built on Auditable, Integrity-Pinned Libraries</h2>
+              <p class="blog-editorial-card-desc">Inside Flipp's transparent client-side stack—how pdf-lib, PDF.js, JSZip, and Subresource Integrity hashes let anyone inspect what runs in their tab.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Discover the community-driven libraries that make our tools possible.</div>
             </div>
           </a>
 
-          <a class="tool-card blog-card" href="../blog/fast-conversion/">
-            <div class="blog-card-icon" style="background: var(--pink)">⚡</div>
-            <div class="tool-card-content">
-              <div class="blog-card-meta">
-                <span class="tool-card-badge blog-card-badge" style="background: var(--pink)">SPEED</span>
-                <time class="blog-card-date" datetime="2026-08-02">August 2, 2026</time>
+          <a class="blog-editorial-card" href="../blog/fast-conversion/">
+            <img
+              class="blog-editorial-cover"
+              src="../assets/blog-covers/fast-conversion.svg"
+              alt="Bar chart comparing upload, queue, and download latency against a short local CPU-only execution bar."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Speed</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <time datetime="2026-08-02">August 2, 2026</time>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="tool-card-title blog-card-title">
-                <span class="blog-card-title-full">Fast Conversion: Zero Uploads, Instant Results</span>
-                <span class="blog-card-title-short">Zero Uploads, Instant Results</span>
-                <span class="tool-card-arrow blog-card-arrow">→</span>
+              <h2 class="blog-editorial-card-title">Fast Conversion: Why Skipping Upload Queues Beats Cloud Processing</h2>
+              <p class="blog-editorial-card-desc">Break down the real latency math of a 25 MB PDF—and why eliminating network round-trips makes local browser conversion finish before cloud uploads begin.</p>
+              <div class="blog-editorial-card-foot">
+                <span>Flipp Editorial</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="tool-card-desc blog-card-desc">Why local browser-based conversion is inherently faster.</div>
             </div>
           </a>
-        </section>
-        <section
-          class="blog-about-guides"
-          aria-labelledby="about-guides-heading"
-        >
-          <h2 class="tcs-headline" id="about-guides-heading">
-            About Our Guides
-          </h2>
-          <p class="tcs-body">
-            At Flipp, we believe that managing digital documents shouldn't
-            require compromising your privacy. That's why we've built a suite of
-            tools that run securely and instantly within your own web browser.
-            Our blog is an extension of that philosophy.
-          </p>
-          <p class="tcs-body">
-            We write these guides to demystify how PDF tools actually work
-            behind the scenes. You won't find generic definitions here—just
-            straight-to-the-point explanations of how to protect your data, why
-            local processing is superior, and how to take control of your
-            digital documents.
-          </p>
         </section>
       </div>
     </main>
@@ -423,36 +532,7 @@
         <div class="footer-copy">@unfollowaman</div>
       </div>
     </footer>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://tryflipp.pages.dev/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://tryflipp.pages.dev/blog/"
-          }
-        ]
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": "PDF Guides & Tips — flipp Blog",
-        "url": "https://tryflipp.pages.dev/blog/",
-        "description": "Practical guides about PDF privacy, file conversion, and document management. Everything runs in your browser — no uploads, no accounts."
-      }
-    </script>
-      <script src="../js/header-nav.js?v=b1d29506" defer></script>
+    <script src="../js/header-nav.js?v=b1d29506" defer></script>
     <script src="/js/card-reveal.js?v=bbaa739d" defer></script>
-
+  </body>
 </html>

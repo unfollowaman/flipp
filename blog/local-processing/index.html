@@ -4,49 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- prettier-ignore -->
-    <title>Local Processing: The Power of Browser-Based Tools | Flipp</title>
-    <meta
-      name="description"
-      content="Flipp harnesses the power of modern web browsers to process heavy PDF files locally on your device."
-    />
-    <link
-      rel="canonical"
-      href="https://tryflipp.pages.dev/blog/local-processing/"
-    />
+    <title>Local Processing: Real-World Limits and Memory Tips for Browser PDFs | Flipp</title>
+    <meta name="description" content="An honest look at how fast browser RAM and CPUs handle heavy PDFs—and practical guidelines for smooth editing on laptops and phones." />
+    <link rel="canonical" href="https://tryflipp.pages.dev/blog/local-processing/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM &amp; Agent Guide" />
     <meta property="og:url" content="https://tryflipp.pages.dev/blog/local-processing/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Flipp" />
-    <meta property="article:author" content="Flipp" />
-    <meta
-      property="article:published_time"
-      content="2026-08-31T09:00:00Z"
-    />
-    <meta
-      property="og:title"
-      content="Local Processing: The Power of Browser-Based Tools"
-    />
-    <meta
-      property="og:description"
-      content="Flipp harnesses the power of modern web browsers to process heavy PDF files locally on your device."
-    />
-    <meta
-      property="og:image"
-      content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
-    />
-        <meta
-      property="og:image:secure_url"
-      content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
-    />
+    <meta property="article:author" content="Flipp Editorial" />
+    <meta property="article:published_time" content="2026-08-31T09:00:00Z" />
+    <meta property="og:title" content="Local Processing: Real-World Limits and Memory Tips for Browser PDFs | Flipp" />
+    <meta property="og:description" content="An honest look at how fast browser RAM and CPUs handle heavy PDFs—and practical guidelines for smooth editing on laptops and phones." />
+    <meta property="og:image" content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2" />
+    <meta property="og:image:secure_url" content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2" />
     <meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
+    <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Local Processing: The Power of Browser-Based Tools" />
-    <meta name="twitter:description" content="Flipp harnesses the power of modern web browsers to process heavy PDF files locally on your device." />
-    <meta
-      name="twitter:image"
-      content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
-    />
+    <meta name="twitter:title" content="Local Processing: Real-World Limits and Memory Tips for Browser PDFs" />
+    <meta name="twitter:description" content="An honest look at how fast browser RAM and CPUs handle heavy PDFs—and practical guidelines for smooth editing on laptops and phones." />
+    <meta name="twitter:image" content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2" />
     <meta name="twitter:site" content="@unfollowaman" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,10 +31,7 @@
       rel="preload"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800;12..96,900&display=swap"
       as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
+      onload="this.onload = null; this.rel = 'stylesheet';"
     />
     <noscript
       ><link
@@ -71,17 +45,27 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="../../css/fonts.css?v=4585cbc0" />
-    <link rel="stylesheet" href="../../css/styles.css?v=b69524b3" />
+    <link rel="stylesheet" href="../../css/fonts.css?v=4585cbc0" />
+    <link rel="stylesheet" href="../../css/styles.css?v=9633a0f3" />
     <link rel="stylesheet" href="/css/card-reveal.css?v=96d7ae21" />
     <script>document.documentElement.classList.add('card-reveal-ready');setTimeout(function(){if(!window.__cardRevealLoaded){document.documentElement.classList.remove('card-reveal-ready');}},5000);</script>
   </head>
   <body>
+    <div
+      class="blog-reading-progress"
+      role="progressbar"
+      aria-label="Article reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="blog-reading-progress-fill" id="blog-reading-progress-fill"></div>
+    </div>
     <nav class="navbar" aria-label="Main navigation">
       <a class="logo" href="../../">Flipp</a><span class="pipe">|</span
       ><span class="tagline">file converter</span>
       <div class="nav-end">
-                <a
+        <a
           href="mailto:idontknowaman@gmail.com?subject=Flipp%20Feedback"
           target="_blank"
           rel="noopener noreferrer"
@@ -111,179 +95,175 @@
         </a>
       </div>
     </nav>
-    <main class="blog-post-main blog-post-page">
-      <header class="blog-post-header">
-        <a class="blog-back-link" href="../../blog/">← All PDF Guides</a>
-        <div class="blog-post-date"><time datetime="2026-08-31">August 31, 2026</time></div>
-        <h1>Local Processing: The Power of Browser-Based Tools</h1>
-        <p>Flipp harnesses the power of modern web browsers to process heavy PDF files locally on your device.</p>
+    <main class="blog-post-main blog-post-page blog-article-shell">
+      <header class="blog-article-header">
+        <a class="blog-article-back" href="../../blog/">← All PDF Guides</a>
+        <div class="blog-meta-line">
+          <span class="blog-meta-kicker">Performance</span>
+          <span class="blog-meta-sep" aria-hidden="true">·</span>
+          <span>Flipp Editorial</span>
+          <span class="blog-meta-sep" aria-hidden="true">·</span>
+          <time datetime="2026-08-31">August 31, 2026</time>
+          <span class="blog-meta-sep" aria-hidden="true">·</span>
+          <span>2 min read</span>
+        </div>
+        <h1>Local Processing: Real-World Limits and Memory Tips for Browser PDFs</h1>
+        <p class="blog-article-deck">An honest look at how fast browser RAM and CPUs handle heavy PDFs—and practical guidelines for smooth editing on laptops and phones.</p>
       </header>
-      <article class="blog-post-body">
-        <p>
-          When you drag a bank statement or a signed contract into a free online
-          PDF converter, that file doesn't just magically transform on your
-          screen. It gets uploaded to a remote server owned by a company you
-          don't know.
-        </p>
-        <h2>The Hidden Cost of "Free" Tools</h2>
-        <p>
-          Running servers that process millions of PDFs daily costs a
-          significant amount of money. If a tool is offering these server
-          resources for free, you have to ask how they are making that money
-          back. While many rely on ads, the reality is your data is highly
-          valuable. Once your file is on their server, you lose control over who
-          can access it, how long it's stored, and whether it's scanned for data
-          extraction.
-        </p>
-        <h2>What Server-Side Processing Actually Means</h2>
-        <p>
-          When you hit "Upload," your document travels across the internet to a
-          data center. There, a program opens your PDF, runs the conversion,
-          creates a new file, and sends it back to you. During this process,
-          your unencrypted data sits in memory on a foreign machine. Even tools
-          that promise to "delete files after 2 hours" still have full access
-          during that window. If their servers are breached, your documents are
-          part of the leak.
-        </p>
-        <div class="flowchart">
-          <div class="fc-title">EXECUTION LOCATION: REMOTE QUEUES VS. LOCAL CPU ENGINE</div>
-          <div class="fc-lanes">
-            <div class="fc-lane server">
-              <div class="fc-lane-label">⚠ Cloud Queue Processing</div>
-              <div class="fc-step">1. File uploaded to remote server queue with shared worker threads</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step risk">2. Processing delayed by server load and concurrency caps</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step risk">3. Converted file buffered on remote storage before user download</div>
+
+      <figure class="blog-article-hero-figure">
+        <img
+          src="../../assets/blog-covers/local-processing.svg"
+          alt="Illustration of a laptop housing a local RAM and CPU engine chip processing PDF documents."
+          width="640"
+          height="360"
+          decoding="async"
+        />
+        <figcaption>Fig. 6 — Local PDF editing scales with your device RAM and CPU instead of artificial server quotas.</figcaption>
+      </figure>
+
+      <details class="blog-outline-mobile">
+        <summary>On this page</summary>
+        <ul class="blog-outline-list">
+              <li><a class="blog-outline-link" href="#honest-hardware-reality">How Browser Memory Scales With PDF Size</a></li>
+              <li><a class="blog-outline-link" href="#desktop-vs-mobile-guide">Practical Size Guidelines: Desktop vs. Mobile</a></li>
+              <li><a class="blog-outline-link" href="#tips-for-huge-files">Four Ways to Keep Heavy Scans Snappy</a></li>
+        </ul>
+      </details>
+
+      <div class="blog-article-grid">
+        <article class="blog-post-body">
+<p>
+        Running PDF tooling inside the browser feels magical on a 5 MB report—yet honest engineering means explaining where local hardware shines and where huge scanned books need a little extra headroom. Knowing how tab memory works helps you avoid sluggishness even on older phones.
+      </p>
+      <h2 id="honest-hardware-reality">How Browser Memory Scales With PDF Size</h2>
+      <p>
+        Compressed PDFs expand in RAM once decoded. A 20 MB brochure packed with high-DPI photos might require two to three times that memory while pages are parsed, duplicated, or rendered onto HTML <code>&lt;canvas&gt;</code> elements for preview thumbnails. Modern laptops handle hundreds of megabytes comfortably; older budget smartphones manage tab memory far more tightly.
+      </p>
+      <div class="blog-data-table-wrap">
+        <table class="blog-data-table">
+          <thead>
+            <tr>
+              <th>Document Profile</th>
+              <th>Desktop / Laptop</th>
+              <th>Mobile Browser</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Text &amp; contracts (under 15 MB)</td>
+              <td>Instant (sub-second)</td>
+              <td>Instant (1–2 seconds)</td>
+            </tr>
+            <tr>
+              <td>Slide decks &amp; photo PDFs (15–60 MB)</td>
+              <td>Fast (1–4 seconds)</td>
+              <td>Smooth with other tabs closed</td>
+            </tr>
+            <tr>
+              <td>High-DPI scanned books (100 MB+)</td>
+              <td>Recommended on desktop</td>
+              <td>Split into smaller ranges first</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="desktop-vs-mobile-guide">Practical Size Guidelines: Desktop vs. Mobile</h2>
+      <p>
+        Notice the real bottleneck is rarely the math inside <code>pdf-lib</code>—structural operations like deleting, rotating, merging, or rearranging pages touch lightweight object dictionaries rather than re-encoding pixels. Operations that rasterize pixels (rendering high-scale PNG previews or running client-side OCR) are what consume CPU time and canvas memory.
+      </p>
+      <div class="pull-quote">"Structural edits like merging and reordering stay lightning-fast because they shuffle page pointers instead of re-drawing pixels."</div>
+      <h2 id="tips-for-huge-files">Four Ways to Keep Heavy Scans Snappy</h2>
+      <ol>
+        <li><strong>Split before rasterizing:</strong> If you only need pages 12–18 from a 300-page scan as PNGs, extract those seven pages first rather than rendering the whole book.</li>
+        <li><strong>Close heavy background tabs:</strong> Freeing tab memory keeps mobile browsers from killing the active worker mid-export.</li>
+        <li><strong>Drop unused pages early:</strong> Removing cover blanks or high-resolution appendices shrinks memory overhead for every subsequent step.</li>
+        <li><strong>Prefer desktop for OCR batches:</strong> Multi-page scanned OCR runs dramatically faster on multi-core laptop CPUs than mobile battery-saving cores.</li>
+      </ol>
+
+          <section class="blog-matched-cta" data-accent="yellow" aria-label="Recommended tool">
+            <div class="blog-matched-cta-kicker">Matched tool for this guide · Runs 100% in your browser</div>
+            <div class="blog-matched-cta-title">Compress PDF</div>
+            <p class="blog-matched-cta-desc">Tighten oversized PDFs directly in memory when preparing email attachments or portal uploads.</p>
+            <div class="blog-matched-cta-actions">
+              <a class="blog-matched-cta-primary" href="../../tools/compress-pdf/">
+                Open Compress PDF <span aria-hidden="true">→</span>
+              </a>
+              <div class="blog-matched-cta-secondary">
+                <span>Also helpful:</span>
+                <a href="../../tools/split-pdf/">Split PDF</a><span aria-hidden="true">·</span><a href="../../tools/delete-pdf-pages/">Delete PDF Pages</a>
+              </div>
             </div>
-            <div class="fc-lane client">
-              <div class="fc-lane-label">✓ Local Browser Engine</div>
-              <div class="fc-step">1. WebAssembly engine allocates dedicated local CPU threads</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step safe">2. Local browser memory executes PDF operations with zero delay</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step action">3. Verify it yourself: Performance panel shows 100% local main-thread execution</div>
+          </section>
+
+          <section class="blog-read-next" aria-label="Read next">
+            <h2>Read Next</h2>
+            <div class="blog-read-next-grid">
+          <a class="blog-editorial-card" href="../../blog/fast-conversion/">
+            <img
+              class="blog-editorial-cover"
+              src="../../assets/blog-covers/fast-conversion.svg"
+              alt="Bar chart comparing upload, queue, and download latency against a short local CPU-only execution bar."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Speed</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
+              </div>
+              <h3 class="blog-editorial-card-title">Fast Conversion: Why Skipping Upload Queues Beats Cloud Processing</h3>
+              <div class="blog-editorial-card-foot">
+                <span>Read next</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <h2>The Client-Side Solution</h2>
-        <p>
-          You don't need a remote server to edit a PDF anymore. Modern web
-          browsers have the processing power to do the work right on your
-          device. Unlike tools like iLovePDF or Smallpdf, Flipp processes
-          everything locally in your browser using secure open-source libraries
-          like
-          <a
-            href="https://pdf-lib.js.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >pdf-lib</a
-          >. By running these powerful libraries completely client-side, your
-          files never leave your device.
-        </p>
-        <p>
-          Because the code runs locally, there are no upload wait times, no file
-          size limits imposed by server costs, and zero risk of your data being
-          intercepted or stored. It's the speed and convenience of a web app
-          with the security of offline software.
-        </p>
-        <div class="pull-quote">"It's the speed and convenience of a web app with the security of offline software."</div>
-
-        <div class="blog-tools-cta">
-          <div class="blog-tools-cta-title">Try Now!</div>
-          <div class="blog-tools-cta-grid">
-            <a href="../../tools/images-to-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/pdf-2.svg"
-                  alt=""
-                  loading="lazy"
-                />
+          </a>
+          <a class="blog-editorial-card" href="../../blog/server-side-vs-client-side-pdf-processing/">
+            <img
+              class="blog-editorial-cover"
+              src="../../assets/blog-covers/server-side-vs-client-side-pdf-processing.svg"
+              alt="Split comparison illustration pitting a remote server rack against a local browser sandbox."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Compare</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="blog-tools-cta-pill pill-mint">Images to PDF</div>
-            </a>
-
-            <a href="../../tools/merge-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/merge-horizontal.svg"
-                  alt=""
-                  loading="lazy"
-                />
+              <h3 class="blog-editorial-card-title">Server-side vs. Client-side PDF Processing: What It Means for Your Data</h3>
+              <div class="blog-editorial-card-foot">
+                <span>Read next</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="blog-tools-cta-pill pill-pink">Merge PDF</div>
-            </a>
+            </div>
+          </a>
+            </div>
+          </section>
+        </article>
 
-            <a href="../../tools/add-page-numbers/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/1-key.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-blue">Add Page Numbers</div>
-            </a>
-
-            <a href="../../tools/rearrange-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/reorder.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-yellow">Rearrange PDF</div>
-            </a>
-
-            <a href="../../tools/protect-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/lock.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-mint">Protect PDF</div>
-            </a>
-
-            <a href="../../tools/text-to-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/document.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-pink">Text to PDF</div>
+        <aside class="blog-outline-rail" aria-label="Article outline">
+          <div class="blog-outline-title">On this page</div>
+          <ul class="blog-outline-list">
+              <li><a class="blog-outline-link" href="#honest-hardware-reality">How Browser Memory Scales With PDF Size</a></li>
+              <li><a class="blog-outline-link" href="#desktop-vs-mobile-guide">Practical Size Guidelines: Desktop vs. Mobile</a></li>
+              <li><a class="blog-outline-link" href="#tips-for-huge-files">Four Ways to Keep Heavy Scans Snappy</a></li>
+          </ul>
+          <div class="blog-outline-rail-cta">
+            <div class="blog-outline-rail-cta-label">Recommended tool</div>
+            <a class="blog-outline-rail-btn" href="../../tools/compress-pdf/">
+              Try Compress PDF →
             </a>
           </div>
-        </div>
-
-        <div class="blog-explore-more">
-          <h2>Explore More</h2>
-          <div class="tools-grid" style="margin-top: 24px">
-            <a class="tool-card blog-card" href="../../blog/free-pdf-converters-privacy-risk/">
-              <div class="blog-card-icon" style="background: var(--yellow)">⚠️</div>
-              <div class="tool-card-content">
-                <div class="tool-card-badge blog-card-badge" style="background: var(--yellow)">PRIVACY</div>
-                <div class="tool-card-title blog-card-title">Why Uploading Your PDFs to Free Converters is a Massive Privacy Risk<span class="tool-card-arrow blog-card-arrow">→</span></div>
-                <div class="tool-card-desc blog-card-desc">Discover how most online PDF tools store and read your documents, and why client-side processing is the only way to guarantee file privacy.</div>
-              </div>
-            </a>
-
-            <a class="tool-card blog-card" href="../../blog/remove-password-protection-pdf-locally/">
-              <div class="blog-card-icon" style="background: var(--pink)">🔓</div>
-              <div class="tool-card-content">
-                <div class="tool-card-badge blog-card-badge" style="background: var(--pink)">GUIDE</div>
-                <div class="tool-card-title blog-card-title">How to Remove Password Protection from a PDF Without Uploading It Anywhere<span class="tool-card-arrow blog-card-arrow">→</span></div>
-                <div class="tool-card-desc blog-card-desc">A practical guide to removing passwords from locked bank statements and documents directly on your device.</div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </article>
+        </aside>
+      </div>
     </main>
     <footer class="footer" aria-label="Site footer">
       <div class="footer-container">
@@ -393,54 +373,60 @@
     </footer>
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://tryflipp.pages.dev/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://tryflipp.pages.dev/blog/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Local Processing: The Power of Browser-Based Tools",
-            "item": "https://tryflipp.pages.dev/blog/local-processing/"
-          }
-        ]
-      }
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tryflipp.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://tryflipp.pages.dev/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Local Processing: Real-World Limits and Memory Tips for Browser PDFs",
+      "item": "https://tryflipp.pages.dev/blog/local-processing/"
+    }
+  ]
+}
     </script>
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "Local Processing: The Power of Browser-Based Tools",
-        "description": "Flipp harnesses the power of modern web browsers to process heavy PDF files locally on your device.",
-        "url": "https://tryflipp.pages.dev/blog/local-processing/",
-        "datePublished": "2026-08-31",
-        "dateModified": "2026-08-31",
-        "author": { "@type": "Organization", "name": "Flipp" },
-        "keywords": [
-          "client-side PDF",
-          "privacy PDF tool",
-          "no upload PDF",
-          "secure PDF browser tool"
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "flipp",
-          "url": "https://tryflipp.pages.dev/"
-        }
-      }
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Local Processing: Real-World Limits and Memory Tips for Browser PDFs",
+  "description": "An honest look at how fast browser RAM and CPUs handle heavy PDFs—and practical guidelines for smooth editing on laptops and phones.",
+  "image": "https://tryflipp.pages.dev/assets/blog-covers/local-processing.svg",
+  "url": "https://tryflipp.pages.dev/blog/local-processing/",
+  "datePublished": "2026-08-31",
+  "dateModified": "2026-08-31",
+  "timeRequired": "PT2M",
+  "author": {
+    "@type": "Organization",
+    "name": "Flipp Editorial"
+  },
+  "keywords": [
+    "local PDF processing",
+    "browser memory PDF limits",
+    "large PDF in browser",
+    "client-side performance"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flipp",
+    "url": "https://tryflipp.pages.dev/"
+  }
+}
     </script>
-      <script src="../../js/header-nav.js?v=b1d29506" defer></script>
+    <script src="../../js/header-nav.js?v=b1d29506" defer></script>
+    <script src="../../js/blog-reader.js?v=fb24879f" defer></script>
     <script src="/js/card-reveal.js?v=bbaa739d" defer></script>
-
+  </body>
 </html>

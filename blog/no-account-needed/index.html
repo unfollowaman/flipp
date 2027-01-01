@@ -4,49 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- prettier-ignore -->
-    <title>No Account Needed: Frictionless Document Tools | Flipp</title>
-    <meta
-      name="description"
-      content="Flipp believes in immediate utility without the barriers of sign-ups or paywalls. Read why we require no account to use our tools."
-    />
-    <link
-      rel="canonical"
-      href="https://tryflipp.pages.dev/blog/no-account-needed/"
-    />
+    <title>No Account Needed: Why Login Walls Undermine Simple PDF Tools | Flipp</title>
+    <meta name="description" content="Creating an account to merge two PDFs introduces email correlation, subscription dark patterns, and zero extra utility for single-task workflows." />
+    <link rel="canonical" href="https://tryflipp.pages.dev/blog/no-account-needed/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM &amp; Agent Guide" />
     <meta property="og:url" content="https://tryflipp.pages.dev/blog/no-account-needed/" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Flipp" />
-    <meta property="article:author" content="Flipp" />
-    <meta
-      property="article:published_time"
-      content="2026-09-18T09:00:00Z"
-    />
-    <meta
-      property="og:title"
-      content="No Account Needed: Frictionless Document Tools"
-    />
-    <meta
-      property="og:description"
-      content="Flipp believes in immediate utility without the barriers of sign-ups or paywalls. Read why we require no account to use our tools."
-    />
-    <meta
-      property="og:image"
-      content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
-    />
-        <meta
-      property="og:image:secure_url"
-      content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
-    />
+    <meta property="article:author" content="Flipp Editorial" />
+    <meta property="article:published_time" content="2026-09-18T09:00:00Z" />
+    <meta property="og:title" content="No Account Needed: Why Login Walls Undermine Simple PDF Tools | Flipp" />
+    <meta property="og:description" content="Creating an account to merge two PDFs introduces email correlation, subscription dark patterns, and zero extra utility for single-task workflows." />
+    <meta property="og:image" content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2" />
+    <meta property="og:image:secure_url" content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2" />
     <meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
+    <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="No Account Needed: Frictionless Document Tools" />
-    <meta name="twitter:description" content="Flipp believes in immediate utility without the barriers of sign-ups or paywalls. Read why we require no account to use our tools." />
-    <meta
-      name="twitter:image"
-      content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2"
-    />
+    <meta name="twitter:title" content="No Account Needed: Why Login Walls Undermine Simple PDF Tools" />
+    <meta name="twitter:description" content="Creating an account to merge two PDFs introduces email correlation, subscription dark patterns, and zero extra utility for single-task workflows." />
+    <meta name="twitter:image" content="https://tryflipp.pages.dev/assets/ogimage/ogimage.png?v=2" />
     <meta name="twitter:site" content="@unfollowaman" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,10 +31,7 @@
       rel="preload"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800;12..96,900&display=swap"
       as="style"
-      onload="
-        this.onload = null;
-        this.rel = 'stylesheet';
-      "
+      onload="this.onload = null; this.rel = 'stylesheet';"
     />
     <noscript
       ><link
@@ -71,17 +45,27 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="../../css/fonts.css?v=4585cbc0" />
-    <link rel="stylesheet" href="../../css/styles.css?v=b69524b3" />
+    <link rel="stylesheet" href="../../css/fonts.css?v=4585cbc0" />
+    <link rel="stylesheet" href="../../css/styles.css?v=9633a0f3" />
     <link rel="stylesheet" href="/css/card-reveal.css?v=96d7ae21" />
     <script>document.documentElement.classList.add('card-reveal-ready');setTimeout(function(){if(!window.__cardRevealLoaded){document.documentElement.classList.remove('card-reveal-ready');}},5000);</script>
   </head>
   <body>
+    <div
+      class="blog-reading-progress"
+      role="progressbar"
+      aria-label="Article reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="blog-reading-progress-fill" id="blog-reading-progress-fill"></div>
+    </div>
     <nav class="navbar" aria-label="Main navigation">
       <a class="logo" href="../../">Flipp</a><span class="pipe">|</span
       ><span class="tagline">file converter</span>
       <div class="nav-end">
-                <a
+        <a
           href="mailto:idontknowaman@gmail.com?subject=Flipp%20Feedback"
           target="_blank"
           rel="noopener noreferrer"
@@ -111,181 +95,150 @@
         </a>
       </div>
     </nav>
-    <main class="blog-post-main blog-post-page">
-      <header class="blog-post-header">
-        <a class="blog-back-link" href="../../blog/">← All PDF Guides</a>
-        <div class="blog-post-date"><time datetime="2026-09-18">September 18, 2026</time></div>
-        <h1>No Account Needed: Frictionless Document Tools</h1>
-        <p>Flipp believes in immediate utility without the barriers of sign-ups or paywalls. Read why we require no account to use our tools.</p>
+    <main class="blog-post-main blog-post-page blog-article-shell">
+      <header class="blog-article-header">
+        <a class="blog-article-back" href="../../blog/">← All PDF Guides</a>
+        <div class="blog-meta-line">
+          <span class="blog-meta-kicker">Access</span>
+          <span class="blog-meta-sep" aria-hidden="true">·</span>
+          <span>Flipp Editorial</span>
+          <span class="blog-meta-sep" aria-hidden="true">·</span>
+          <time datetime="2026-09-18">September 18, 2026</time>
+          <span class="blog-meta-sep" aria-hidden="true">·</span>
+          <span>2 min read</span>
+        </div>
+        <h1>No Account Needed: Why Login Walls Undermine Simple PDF Tools</h1>
+        <p class="blog-article-deck">Creating an account to merge two PDFs introduces email correlation, subscription dark patterns, and zero extra utility for single-task workflows.</p>
       </header>
-      <article class="blog-post-body">
-        <p>
-          When you drag a bank statement or a signed contract into a free online
-          PDF converter, that file doesn't just magically transform on your
-          screen. It gets uploaded to a remote server owned by a company you
-          don't know.
-        </p>
-        <div class="pull-quote">"When you drag a bank statement or a signed contract into a free online PDF converter, that file doesn't just magically transform on your screen."</div>
-        <h2>The Hidden Cost of "Free" Tools</h2>
-        <p>
-          Running servers that process millions of PDFs daily costs a
-          significant amount of money. If a tool is offering these server
-          resources for free, you have to ask how they are making that money
-          back. While many rely on ads, the reality is your data is highly
-          valuable. Once your file is on their server, you lose control over who
-          can access it, how long it's stored, and whether it's scanned for data
-          extraction.
-        </p>
-        <h2>What Server-Side Processing Actually Means</h2>
-        <p>
-          When you hit "Upload," your document travels across the internet to a
-          data center. There, a program opens your PDF, runs the conversion,
-          creates a new file, and sends it back to you. During this process,
-          your unencrypted data sits in memory on a foreign machine. Even tools
-          that promise to "delete files after 2 hours" still have full access
-          during that window. If their servers are breached, your documents are
-          part of the leak.
-        </p>
-        <div class="flowchart">
-          <div class="fc-title">USER ACCESS FLOW: REGISTRATION FUNNEL VS. FRICTIONLESS ACCESS</div>
-          <div class="fc-lanes">
-            <div class="fc-lane server">
-              <div class="fc-lane-label">⚠ Account-Based Tools</div>
-              <div class="fc-step">1. Visit site and encounter sign-up / registration wall</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step">2. Enter personal email and create account credentials</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step risk">3. Wait for verification email link and authenticate session</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step risk">4. User identity and usage activity tracked on remote database</div>
+
+      <figure class="blog-article-hero-figure">
+        <img
+          src="../../assets/blog-covers/no-account-needed.svg"
+          alt="Illustration comparing a crossed-out sign-up form with an arrow pointing to an instant PDF drop zone."
+          width="640"
+          height="360"
+          decoding="async"
+        />
+        <figcaption>Fig. 3 — Removing forced registration turns a five-step funnel into a direct local workflow.</figcaption>
+      </figure>
+
+      <details class="blog-outline-mobile">
+        <summary>On this page</summary>
+        <ul class="blog-outline-list">
+              <li><a class="blog-outline-link" href="#account-correlation">Why Accounts Turn One-Off Edits Into Permanent Profiles</a></li>
+              <li><a class="blog-outline-link" href="#dark-patterns">Common Sign-Up Traps in &quot;Free&quot; Document Apps</a></li>
+              <li><a class="blog-outline-link" href="#stateless-utility">What Good Stateless Utility Design Looks Like</a></li>
+        </ul>
+      </details>
+
+      <div class="blog-article-grid">
+        <article class="blog-post-body">
+<p>
+        Halfway through converting a lease or splitting a scanned receipt, countless online PDF sites freeze right before the Download button and demand an email address. That friction is rarely about technical necessity—it exists to build marketing lists, attach usage logs to real identities, and funnel urgent users into recurring trials.
+      </p>
+      <h2 id="account-correlation">Why Accounts Turn One-Off Edits Into Permanent Profiles</h2>
+      <p>
+        Even when a site discards uploaded document contents later, forcing authentication permanently links your email address, organization domain, IP history, and workflow timestamps together. Knowing someone repeatedly opens tax forms, immigration packets, or legal NDAs on a Tuesday afternoon reveals sensitive behavioral patterns without ever reading a single sentence of the PDF itself.
+      </p>
+      <div class="pull-quote">"A utility that never knows who you are cannot correlate your documents, spam your inbox, or leak your credentials in a future breach."</div>
+      <h2 id="dark-patterns">Common Sign-Up Traps in "Free" Document Apps</h2>
+      <p>
+        Forced registration almost always travels alongside subtle checkout or retention dark patterns designed to exploit deadline pressure:
+      </p>
+      <ul>
+        <li><strong>Post-work hostage gates:</strong> Letting you spend five minutes editing a form before locking export behind a "Create free account" modal.</li>
+        <li><strong>Two-task rolling quotas:</strong> Allowing just enough free actions to hook a workflow, then blocking the urgent third file until you start a trial.</li>
+        <li><strong>Auto-renewing micro-trials:</strong> Offering a "one-dollar 7-day trial" that converts quietly into a steep monthly seat license if forgotten.</li>
+        <li><strong>Unnecessary OAuth scopes:</strong> Requesting broad Google Drive or mailbox access simply to download one converted file.</li>
+      </ul>
+      <h2 id="stateless-utility">What Good Stateless Utility Design Looks Like</h2>
+      <p>
+        Software meant for quick document chores should behave like a physical stapler or pair of scissors: pick it up, finish the task, put it down. When every library runs locally inside your browser tab, there are no server compute bills to recover through upsell walls, no saved document histories to clean up, and no passwords to forget. Open the page, process the file, download the result, and close the tab cleanly.
+      </p>
+
+          <section class="blog-matched-cta" data-accent="pink" aria-label="Recommended tool">
+            <div class="blog-matched-cta-kicker">Matched tool for this guide · Runs 100% in your browser</div>
+            <div class="blog-matched-cta-title">Edit PDF</div>
+            <p class="blog-matched-cta-desc">Open the editor, annotate your document, and export immediately—zero sign-up walls.</p>
+            <div class="blog-matched-cta-actions">
+              <a class="blog-matched-cta-primary" href="../../tools/edit-pdf/">
+                Open Edit PDF <span aria-hidden="true">→</span>
+              </a>
+              <div class="blog-matched-cta-secondary">
+                <span>Also helpful:</span>
+                <a href="../../tools/sign-pdf/">Sign PDF</a><span aria-hidden="true">·</span><a href="../../tools/text-to-pdf/">Text to PDF</a>
+              </div>
             </div>
-            <div class="fc-lane client">
-              <div class="fc-lane-label">✓ No-Account Flipp Flow</div>
-              <div class="fc-step">1. Open Flipp tool directly in your browser</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step safe">2. Drag and drop file to process instantly with zero sign-in</div>
-              <div class="fc-arrow">↓</div>
-              <div class="fc-step action">3. Verify it yourself: Application → Local Storage contains zero account identifiers</div>
+          </section>
+
+          <section class="blog-read-next" aria-label="Read next">
+            <h2>Read Next</h2>
+            <div class="blog-read-next-grid">
+          <a class="blog-editorial-card" href="../../blog/no-uploads-to-any-server/">
+            <img
+              class="blog-editorial-cover"
+              src="../../assets/blog-covers/no-uploads-to-any-server.svg"
+              alt="Illustration of a browser sandbox holding a PDF locally with outbound POST /upload requests blocked."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Architecture</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
+              </div>
+              <h3 class="blog-editorial-card-title">No Uploads to Any Server: How Zero-Upload PDF Tools Actually Work</h3>
+              <div class="blog-editorial-card-foot">
+                <span>Read next</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <h2>The Client-Side Solution</h2>
-        <p>
-          You don't need a remote server to edit a PDF anymore. Modern web
-          browsers have the processing power to do the work right on your
-          device. Unlike tools like iLovePDF or Smallpdf, Flipp processes
-          everything locally in your browser using secure open-source libraries
-          like
-          <a
-            href="https://pdf-lib.js.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >pdf-lib</a
-          >. By running these powerful libraries completely client-side, your
-          files never leave your device.
-        </p>
-        <p>
-          Because the code runs locally, there are no upload wait times, no file
-          size limits imposed by server costs, and zero risk of your data being
-          intercepted or stored. It's the speed and convenience of a web app
-          with the security of offline software.
-        </p>
-
-        <div class="blog-tools-cta">
-          <div class="blog-tools-cta-title">Try Now!</div>
-          <div class="blog-tools-cta-grid">
-            <a href="../../tools/protect-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/lock.svg"
-                  alt=""
-                  loading="lazy"
-                />
+          </a>
+          <a class="blog-editorial-card" href="../../blog/free-pdf-converters-privacy-risk/">
+            <img
+              class="blog-editorial-cover"
+              src="../../assets/blog-covers/free-pdf-converters-privacy-risk.svg"
+              alt="Illustration of a warning prism leaking a copied file into access logs, ad profiles, and TLS termination."
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="blog-editorial-card-body">
+              <div class="blog-meta-line">
+                <span class="blog-meta-kicker">Privacy</span>
+                <span class="blog-meta-sep" aria-hidden="true">·</span>
+                <span>2 min read</span>
               </div>
-              <div class="blog-tools-cta-pill pill-mint">Protect PDF</div>
-            </a>
-
-            <a href="../../tools/images-to-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/pdf-2.svg"
-                  alt=""
-                  loading="lazy"
-                />
+              <h3 class="blog-editorial-card-title">Why Uploading Your PDFs to Free Converters Is a Privacy Risk</h3>
+              <div class="blog-editorial-card-foot">
+                <span>Read next</span>
+                <span class="blog-editorial-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="blog-tools-cta-pill pill-pink">Images to PDF</div>
-            </a>
+            </div>
+          </a>
+            </div>
+          </section>
+        </article>
 
-            <a href="../../tools/sign-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/signing-a-document.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-blue">Sign PDF</div>
-            </a>
-
-            <a href="../../tools/unlock-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/unlock-pdf.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-yellow">Unlock PDF</div>
-            </a>
-
-            <a href="../../tools/rearrange-pdf/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/reorder.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-mint">Rearrange PDF</div>
-            </a>
-
-            <a href="../../tools/pdf-to-png/" class="blog-tools-cta-item">
-              <div class="blog-tools-cta-icon-wrapper">
-                <img
-                  src="../../assets/feature-cards-icons/image.svg"
-                  alt=""
-                  loading="lazy"
-                />
-              </div>
-              <div class="blog-tools-cta-pill pill-pink">PDF to PNG</div>
+        <aside class="blog-outline-rail" aria-label="Article outline">
+          <div class="blog-outline-title">On this page</div>
+          <ul class="blog-outline-list">
+              <li><a class="blog-outline-link" href="#account-correlation">Why Accounts Turn One-Off Edits Into Permanent Profiles</a></li>
+              <li><a class="blog-outline-link" href="#dark-patterns">Common Sign-Up Traps in &quot;Free&quot; Document Apps</a></li>
+              <li><a class="blog-outline-link" href="#stateless-utility">What Good Stateless Utility Design Looks Like</a></li>
+          </ul>
+          <div class="blog-outline-rail-cta">
+            <div class="blog-outline-rail-cta-label">Recommended tool</div>
+            <a class="blog-outline-rail-btn" href="../../tools/edit-pdf/">
+              Try Edit PDF →
             </a>
           </div>
-        </div>
-
-        <div class="blog-explore-more">
-          <h2>Explore More</h2>
-          <div class="tools-grid" style="margin-top: 24px">
-            <a class="tool-card blog-card" href="../../blog/free-pdf-converters-privacy-risk/">
-              <div class="blog-card-icon" style="background: var(--yellow)">⚠️</div>
-              <div class="tool-card-content">
-                <div class="tool-card-badge blog-card-badge" style="background: var(--yellow)">PRIVACY</div>
-                <div class="tool-card-title blog-card-title">Why Uploading Your PDFs to Free Converters is a Massive Privacy Risk<span class="tool-card-arrow blog-card-arrow">→</span></div>
-                <div class="tool-card-desc blog-card-desc">Discover how most online PDF tools store and read your documents, and why client-side processing is the only way to guarantee file privacy.</div>
-              </div>
-            </a>
-
-            <a class="tool-card blog-card" href="../../blog/secure-pdf-handling/">
-              <div class="blog-card-icon" style="background: var(--mint)">🛡️</div>
-              <div class="tool-card-content">
-                <div class="tool-card-badge blog-card-badge" style="background: var(--mint)">SECURITY</div>
-                <div class="tool-card-title blog-card-title">Secure PDF Handling: Protecting Your Digital Documents<span class="tool-card-arrow blog-card-arrow">→</span></div>
-                <div class="tool-card-desc blog-card-desc">How Flipp ensures that your PDFs remain completely secure during splitting, merging, and password protection.</div>
-              </div>
-            </a>
-          </div>
-        </div>
-      </article>
+        </aside>
+      </div>
     </main>
     <footer class="footer" aria-label="Site footer">
       <div class="footer-container">
@@ -395,54 +348,60 @@
     </footer>
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://tryflipp.pages.dev/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": "https://tryflipp.pages.dev/blog/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "No Account Needed: Frictionless Document Tools",
-            "item": "https://tryflipp.pages.dev/blog/no-account-needed/"
-          }
-        ]
-      }
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tryflipp.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://tryflipp.pages.dev/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "No Account Needed: Why Login Walls Undermine Simple PDF Tools",
+      "item": "https://tryflipp.pages.dev/blog/no-account-needed/"
+    }
+  ]
+}
     </script>
     <script type="application/ld+json">
       {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "headline": "No Account Needed: Frictionless Document Tools",
-        "description": "Flipp believes in immediate utility without the barriers of sign-ups or paywalls. Read why we require no account to use our tools.",
-        "url": "https://tryflipp.pages.dev/blog/no-account-needed/",
-        "datePublished": "2026-09-18",
-        "dateModified": "2026-09-18",
-        "author": { "@type": "Organization", "name": "Flipp" },
-        "keywords": [
-          "client-side PDF",
-          "privacy PDF tool",
-          "no upload PDF",
-          "secure PDF browser tool"
-        ],
-        "publisher": {
-          "@type": "Organization",
-          "name": "flipp",
-          "url": "https://tryflipp.pages.dev/"
-        }
-      }
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "No Account Needed: Why Login Walls Undermine Simple PDF Tools",
+  "description": "Creating an account to merge two PDFs introduces email correlation, subscription dark patterns, and zero extra utility for single-task workflows.",
+  "image": "https://tryflipp.pages.dev/assets/blog-covers/no-account-needed.svg",
+  "url": "https://tryflipp.pages.dev/blog/no-account-needed/",
+  "datePublished": "2026-09-18",
+  "dateModified": "2026-09-18",
+  "timeRequired": "PT2M",
+  "author": {
+    "@type": "Organization",
+    "name": "Flipp Editorial"
+  },
+  "keywords": [
+    "PDF tool no sign up",
+    "no account PDF editor",
+    "privacy dark patterns",
+    "stateless web tools"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flipp",
+    "url": "https://tryflipp.pages.dev/"
+  }
+}
     </script>
-      <script src="../../js/header-nav.js?v=b1d29506" defer></script>
+    <script src="../../js/header-nav.js?v=b1d29506" defer></script>
+    <script src="../../js/blog-reader.js?v=fb24879f" defer></script>
     <script src="/js/card-reveal.js?v=bbaa739d" defer></script>
-
+  </body>
 </html>
