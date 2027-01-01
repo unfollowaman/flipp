@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
+  <!-- Page -->
+  <rect x="18" y="11" width="44" height="56" rx="6" fill="#0d0d0d"/>
+  <rect x="14" y="8" width="44" height="56" rx="6" fill="#ffffff" stroke="#0d0d0d" stroke-width="2.5"/>
+  <rect x="22" y="18" width="22" height="4" rx="2" fill="#0d0d0d"/>
+  <rect x="22" y="27" width="28" height="7" rx="2" fill="#f8e548" stroke="#0d0d0d" stroke-width="1.8"/>
+  <rect x="22" y="40" width="26" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.5"/>
+  <rect x="22" y="48" width="18" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.5"/>
+  <!-- Angled pencil -->
+  <g transform="rotate(-38 58 44)">
+    <rect x="46" y="37" width="28" height="12" rx="3" fill="#ff77c8" stroke="#0d0d0d" stroke-width="2.5"/>
+    <path d="M46 37l-8 6 8 6V37z" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="66" y1="37" x2="66" y2="49" stroke="#0d0d0d" stroke-width="2.2"/>
+  </g>
+</svg>

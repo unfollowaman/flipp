@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
+  <!-- Document -->
+  <rect x="22" y="11" width="46" height="56" rx="6" fill="#0d0d0d"/>
+  <rect x="18" y="8" width="46" height="56" rx="6" fill="#ffffff" stroke="#0d0d0d" stroke-width="2.5"/>
+  <rect x="26" y="18" width="26" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.45"/>
+  <rect x="26" y="50" width="22" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.45"/>
+  <!-- Diagonal stamp band -->
+  <g transform="rotate(-22 41 36)">
+    <rect x="19" y="27" width="44" height="17" rx="4" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.4"/>
+    <text x="41" y="39" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="9.5" font-weight="900" fill="#0d0d0d" letter-spacing="0.06em">COPY</text>
+  </g>
+</svg>

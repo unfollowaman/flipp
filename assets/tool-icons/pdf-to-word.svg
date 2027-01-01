@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
+  <!-- PDF sheet -->
+  <rect x="10" y="14" width="32" height="46" rx="5" fill="#0d0d0d"/>
+  <rect x="7" y="11" width="32" height="46" rx="5" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.5"/>
+  <rect x="13" y="21" width="20" height="3.5" rx="1.75" fill="#0d0d0d"/>
+  <rect x="13" y="28" width="16" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
+  <rect x="13" y="35" width="20" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
+  <!-- Arrow -->
+  <path d="M42 38h6m0 0l-2.8-2.8M48 38l-2.8 2.8" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Word sheet -->
+  <rect x="52" y="19" width="31" height="44" rx="5" fill="#0d0d0d"/>
+  <rect x="49" y="16" width="31" height="44" rx="5" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2.5"/>
+  <text x="64.5" y="42" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="17" font-weight="900" fill="#0d0d0d">W</text>
+  <rect x="55" y="48" width="19" height="3" rx="1.5" fill="#0d0d0d" opacity="0.7"/>
+</svg>

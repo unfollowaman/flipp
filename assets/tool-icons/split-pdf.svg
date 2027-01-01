@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
+  <!-- Left page -->
+  <rect x="10" y="15" width="28" height="46" rx="5" fill="#0d0d0d"/>
+  <rect x="7" y="12" width="28" height="46" rx="5" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2.5"/>
+  <rect x="13" y="22" width="16" height="3.5" rx="1.75" fill="#0d0d0d"/>
+  <rect x="13" y="29" width="12" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.6"/>
+  <!-- Cut line -->
+  <line x1="44" y1="6" x2="44" y2="70" stroke="#0d0d0d" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <!-- Right page -->
+  <rect x="56" y="15" width="28" height="46" rx="5" fill="#0d0d0d"/>
+  <rect x="53" y="12" width="28" height="46" rx="5" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.5"/>
+  <rect x="59" y="22" width="16" height="3.5" rx="1.75" fill="#0d0d0d"/>
+  <rect x="59" y="29" width="14" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
+  <rect x="59" y="36" width="10" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
+  <!-- Outward arrows -->
+  <path d="M38 48h-7m0 0l3.5-3.5M31 48l3.5 3.5" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 48h7m0 0l-3.5-3.5M57 48l-3.5 3.5" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

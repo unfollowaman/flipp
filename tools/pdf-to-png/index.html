@@ -205,7 +205,7 @@
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800;12..96,900&display=swap"
     /></noscript>
     <link rel="stylesheet" href="../../css/fonts.css?v=4585cbc0" />
-    <link rel="stylesheet" href="../../css/styles.css?v=9633a0f3" />
+    <link rel="stylesheet" href="../../css/styles.css?v=fe32f380" />
     <link rel="stylesheet" href="/css/card-reveal.css?v=96d7ae21" />
     <script>document.documentElement.classList.add('card-reveal-ready');setTimeout(function(){if(!window.__cardRevealLoaded){document.documentElement.classList.remove('card-reveal-ready');}},5000);</script>
     <script type="application/ld+json">
@@ -275,20 +275,22 @@
 
     <main class="tool-page-main">
       <section class="section-inner" aria-labelledby="tool-title">
-        <div class="converter-header">
-          <div class="converter-badge" style="background: var(--yellow)">
-            PDF → PNG
-          </div>
+        <div class="converter-header tool-hero-header">
+          <nav class="tool-breadcrumb" aria-label="Breadcrumb">
+            <a href="../../tools/">All tools</a>
+            <span class="tool-breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="tool-breadcrumb-current">Convert</span>
+          </nav>
           <h1 class="converter-title" id="tool-title">PDF to PNG</h1>
+          <p class="converter-desc">Render each PDF page as a sharp, high-resolution PNG image you can download individually or as a ZIP.</p>
         </div>
-
         <div
           class="drop-zone"
           role="region"
           aria-label="PDF file upload area"
           id="pdf-drop-zone"
           data-mode="pdf-to-img"
-        >
+         data-accent="yellow">
           <input
             type="file"
             id="pdf-file-input"
@@ -296,19 +298,38 @@
             hidden
           />
           <div class="dz-content" id="pdf-dz-content">
-            <div class="dz-upload-icon">📄</div>
+            <div class="dz-upload-icon">
+              <img
+                class="dz-svg-icon"
+                src="../../assets/tool-icons/pdf-to-png.svg"
+                alt=""
+                width="88"
+                height="76"
+                decoding="async"
+              />
+            </div>
             <div class="dz-headline">Drop your PDF here</div>
-            <div class="dz-subtext">
-              or
+            <div class="dz-actions">
               <button
-                class="dz-browse-btn"
+                type="button"
+                class="dz-browse-btn dz-select-btn"
                 onclick="document.getElementById('pdf-file-input').click()"
               >
-                browse files
+                Select a PDF
               </button>
             </div>
-            <div class="dz-formats">Accepts: .pdf only</div>
+            <div class="dz-formats">Accepts .pdf · Single file</div>
           </div>
+          </div>
+        <div class="tool-trust-line" aria-label="Privacy and format notes">
+          <span>Runs locally in your browser</span>
+          <span class="tool-trust-sep" aria-hidden="true">·</span>
+          <span>No uploads</span>
+          <span class="tool-trust-sep" aria-hidden="true">·</span>
+          <span>No account required</span>
+          <span class="tool-trust-sep" aria-hidden="true">·</span>
+          <span>High-resolution page exports</span>
+        </div>
         </div>
 
         <!-- PDF Options -->

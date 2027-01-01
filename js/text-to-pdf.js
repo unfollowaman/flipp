@@ -9,6 +9,8 @@ const downloadBtnEl = document.getElementById("text-pdf-download-btn");
 const resetBtnEl = document.getElementById("text-pdf-reset-btn");
 const previewEl = document.getElementById("text-pdf-preview-area");
 const resultsEl = document.getElementById("text-pdf-results");
+const statsEl = document.getElementById("text-pdf-stats");
+const clearBtnEl = document.getElementById("text-pdf-clear-btn");
 
 let selectedTextFile = null;
 let outputBlob = null;
@@ -34,6 +36,25 @@ async function readTextFile(file) {
   return normalizeText(txt);
 }
 
+function updateEditorMeta(overrideText) {
+  const text =
+    typeof overrideText === "string" ? overrideText : rawTextEl?.value || "";
+  const trimmed = text.trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  const chars = text.length;
+  if (statsEl) {
+    const wordLabel = words === 1 ? "word" : "words";
+    const charLabel = chars === 1 ? "char" : "chars";
+    statsEl.textContent = `${words.toLocaleString()} ${wordLabel} · ${chars.toLocaleString()} ${charLabel}`;
+  }
+  if (clearBtnEl) {
+    clearBtnEl.disabled = !selectedTextFile && chars === 0;
+  }
+  if (fileInfoEl && fileInfoEl.classList) {
+    fileInfoEl.classList.toggle("is-empty", !fileInfoEl.textContent?.trim());
+  }
+}
+
 function handleTextFile(file) {
   if (!file) return;
 
@@ -52,6 +73,15 @@ function handleTextFile(file) {
   if (rawTextEl) rawTextEl.value = "";
   if (previewEl && previewEl.classList) previewEl.classList.add("is-visible");
   if (resultsEl && resultsEl.classList) resultsEl.classList.remove("is-visible");
+  updateEditorMeta("");
+  if (typeof file.text === "function") {
+    file
+      .text()
+      .then((content) => {
+        if (selectedTextFile === file) updateEditorMeta(content);
+      })
+      .catch(() => {});
+  }
 }
 
 useFileBtnEl.addEventListener("click", () => fileInputEl.click());
@@ -208,24 +238,35 @@ downloadBtnEl.addEventListener("click", () => {
   URL.revokeObjectURL(url);
 });
 
-resetBtnEl.addEventListener("click", () => {
+function clearEditorState() {
   rawTextEl.value = "";
   fileInputEl.value = "";
   selectedTextFile = null;
   outputBlob = null;
-  fileInfoEl.textContent = "";
-  previewEl.classList.remove("is-visible");
-  resultsEl.classList.remove("is-visible");
-});
+  if (fileInfoEl) fileInfoEl.textContent = "";
+  if (previewEl && previewEl.classList) previewEl.classList.remove("is-visible");
+  if (resultsEl && resultsEl.classList) resultsEl.classList.remove("is-visible");
+  updateEditorMeta("");
+}
+
+resetBtnEl.addEventListener("click", clearEditorState);
+if (clearBtnEl && typeof clearBtnEl.addEventListener === "function") {
+  clearBtnEl.addEventListener("click", clearEditorState);
+}
 
 rawTextEl.addEventListener("input", () => {
   if (selectedTextFile) {
     selectedTextFile = null;
     fileInputEl.value = "";
-    fileInfoEl.textContent = "";
+    if (fileInfoEl) fileInfoEl.textContent = "";
   }
   if (HAS_NON_WHITESPACE_REGEX.test(rawTextEl.value)) {
     previewEl.classList.add("is-visible");
     resultsEl.classList.remove("is-visible");
+  } else {
+    previewEl.classList.remove("is-visible");
   }
+  updateEditorMeta();
 });
+
+updateEditorMeta();

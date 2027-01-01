@@ -6644,6 +6644,445 @@ for Dynamic UI Sections */
   }
 }
 
+/* ============================== Tool Hero Screens & Workspace Framing ============================== */
+.tool-page-main {
+  padding: 44px 0 64px;
+}
+.tool-page-main .section-inner {
+  padding-bottom: 56px;
+}
+.tool-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 6px;
+}
+.tool-breadcrumb a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+.tool-breadcrumb a:hover {
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tool-breadcrumb a:focus-visible {
+  outline: 2.5px solid var(--black);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.tool-breadcrumb-sep {
+  color: #888;
+}
+.tool-breadcrumb-current {
+  color: var(--black);
+  font-weight: 800;
+}
+
+.converter-header.tool-hero-header {
+  margin-bottom: 24px;
+  gap: 8px;
+}
+.converter-header.tool-hero-header .converter-title {
+  font-size: clamp(32px, 4.1vw, 44px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--black);
+  text-wrap: balance;
+  margin: 0;
+}
+.converter-header.tool-hero-header .converter-desc {
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: #444;
+  max-width: 76ch;
+  text-wrap: pretty;
+  margin: 2px 0 0;
+}
+.tool-inline-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555;
+  max-width: 62ch;
+  margin: 2px 0 0;
+}
+.tool-inline-note strong {
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* Tinted micro-grid drop mats */
+.drop-zone[data-accent] {
+  padding: 50px 32px;
+  min-height: 312px;
+  border: 2.5px dashed var(--black);
+  border-radius: var(--radius-lg);
+  box-shadow: 4px 4px 0 var(--black);
+  background-color: var(--cream);
+  background-image: radial-gradient(rgba(13, 13, 13, 0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.drop-zone[data-accent="mint"] {
+  background-color: #ecfbf2;
+}
+.drop-zone[data-accent="yellow"] {
+  background-color: #fffce4;
+}
+.drop-zone[data-accent="pink"] {
+  background-color: #fff0f8;
+}
+.drop-zone[data-accent="sky"] {
+  background-color: #edf7ff;
+}
+.drop-zone[data-accent]:hover {
+  background-color: #fff48a;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.12) 1px, transparent 1px);
+  box-shadow: 6px 6px 0 var(--black);
+  transform: translateY(-2px);
+}
+.drop-zone[data-accent="yellow"]:hover {
+  background-color: #f8e548;
+}
+.drop-zone[data-accent="mint"]:hover {
+  background-color: #c9f7dc;
+}
+.drop-zone[data-accent="pink"]:hover {
+  background-color: #ffd6ee;
+}
+.drop-zone[data-accent="sky"]:hover {
+  background-color: #cdeaff;
+}
+.drop-zone[data-accent].drag-over {
+  border-style: solid;
+  background-color: var(--yellow);
+  background-image: radial-gradient(rgba(13, 13, 13, 0.12) 1px, transparent 1px);
+  box-shadow: 8px 8px 0 var(--black);
+  transform: translateY(-3px) scale(1.006);
+}
+
+.drop-zone[data-accent] .dz-upload-icon {
+  margin-bottom: 18px;
+  line-height: 0;
+  animation: none;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.drop-zone[data-accent]:hover .dz-upload-icon,
+.drop-zone[data-accent].drag-over .dz-upload-icon {
+  transform: translateY(-4px) scale(1.04);
+}
+.dz-svg-icon {
+  display: block;
+  width: 88px;
+  height: 76px;
+}
+.drop-zone[data-accent] .dz-headline {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+.drop-zone[data-accent] .dz-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.dz-browse-btn.dz-select-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 26px;
+  background: var(--yellow);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 var(--black);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease;
+}
+.drop-zone[data-accent="yellow"] .dz-browse-btn.dz-select-btn {
+  background: var(--white);
+}
+.dz-browse-btn.dz-select-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4.5px 4.5px 0 var(--black);
+  background: var(--white);
+}
+.drop-zone[data-accent="yellow"] .dz-browse-btn.dz-select-btn:hover {
+  background: var(--black);
+  color: var(--white);
+}
+.dz-browse-btn.dz-select-btn:active {
+  transform: translateY(0);
+  box-shadow: 1.5px 1.5px 0 var(--black);
+}
+.dz-browse-btn.dz-select-btn:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+.drop-zone[data-accent] .dz-formats {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a4a4a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet unboxed trust & spec line beneath workspace */
+.tool-trust-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.tool-trust-sep {
+  color: #999;
+}
+
+/* Framed Text to PDF Workspace */
+.text-editor-frame {
+  border: 2px solid var(--black);
+  border-radius: var(--radius-lg);
+  box-shadow: 4px 4px 0 var(--black);
+  background: var(--white);
+  overflow: hidden;
+  transition: box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.text-editor-frame:focus-within {
+  box-shadow: 6px 6px 0 var(--black);
+}
+.text-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  background-color: #fffce4;
+  background-image: radial-gradient(rgba(13, 13, 13, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border-bottom: 2px solid var(--black);
+}
+.text-editor-toolbar-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-width: 0;
+}
+.text-editor-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--black);
+  white-space: nowrap;
+}
+.text-editor-formats {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+.text-editor-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.text-editor-stats {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #444;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.text-editor-clear-btn {
+  padding: 7px 12px;
+  min-height: 36px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+  background: transparent;
+  border: 1.5px solid rgba(13, 13, 13, 0.35);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.text-editor-clear-btn:hover:not(:disabled) {
+  background: var(--white);
+  border-color: var(--black);
+  color: var(--black);
+}
+.text-editor-clear-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.text-editor-clear-btn:focus-visible {
+  outline: 2.5px solid var(--black);
+  outline-offset: 2px;
+}
+.text-editor-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 16px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--black);
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--black);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease;
+}
+.text-editor-upload-btn:hover {
+  background: var(--sky-blue);
+  transform: translateY(-1.5px);
+  box-shadow: 3.5px 3.5px 0 var(--black);
+}
+.text-editor-upload-btn:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 var(--black);
+}
+.text-editor-upload-btn:focus-visible {
+  outline: 2.5px solid var(--black);
+  outline-offset: 2px;
+}
+.text-editor-frame textarea.raw-text-input {
+  display: block;
+  width: 100%;
+  min-height: 270px;
+  padding: 20px 22px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--black);
+  background: var(--white);
+  resize: vertical;
+  outline: none;
+}
+.text-editor-frame textarea.raw-text-input::placeholder {
+  color: #6b6b6b;
+}
+.text-editor-file-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--cream);
+  border-top: 1.5px solid rgba(13, 13, 13, 0.14);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--black);
+}
+.text-editor-file-bar:empty,
+.text-editor-file-bar.is-empty {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .tool-page-main {
+    padding: 28px 0 44px;
+  }
+  .tool-page-main .section-inner {
+    padding-bottom: 40px;
+  }
+  .converter-header.tool-hero-header {
+    margin-bottom: 20px;
+  }
+  .converter-header.tool-hero-header .converter-desc {
+    font-size: 15px;
+  }
+  .drop-zone[data-accent] {
+    padding: 36px 20px;
+    min-height: 264px;
+  }
+  .drop-zone[data-accent] .dz-headline {
+    font-size: 19px;
+  }
+  .tool-trust-line {
+    font-size: 12px;
+    gap: 4px 10px;
+  }
+  .tool-trust-sep {
+    display: none;
+  }
+  .text-editor-toolbar {
+    padding: 12px 14px;
+  }
+  .text-editor-toolbar-right {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .text-editor-stats {
+    font-size: 12px;
+    margin-right: auto;
+  }
+  .text-editor-clear-btn {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+  .text-editor-upload-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+  .text-editor-frame textarea.raw-text-input {
+    min-height: 220px;
+    padding: 16px;
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-zone[data-accent],
+  .drop-zone[data-accent] .dz-upload-icon,
+  .dz-browse-btn.dz-select-btn,
+  .text-editor-upload-btn,
+  .text-editor-clear-btn {
+    transition: none;
+  }
+  .drop-zone[data-accent]:hover,
+  .drop-zone[data-accent].drag-over,
+  .drop-zone[data-accent]:hover .dz-upload-icon,
+  .dz-browse-btn.dz-select-btn:hover,
+  .text-editor-upload-btn:hover {
+    transform: none;
+  }
+}
+
+
 
 
 
