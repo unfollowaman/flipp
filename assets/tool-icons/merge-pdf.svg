@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
-  <!-- Back sheet -->
-  <rect x="24" y="10" width="40" height="50" rx="6" fill="#0d0d0d"/>
-  <rect x="20" y="7" width="40" height="50" rx="6" fill="#ffffff" stroke="#0d0d0d" stroke-width="2.5"/>
-  <!-- Front mint sheet -->
-  <rect x="14" y="19" width="42" height="50" rx="6" fill="#0d0d0d"/>
-  <rect x="10" y="16" width="42" height="50" rx="6" fill="#51cf88" stroke="#0d0d0d" stroke-width="2.5"/>
-  <rect x="18" y="25" width="22" height="4" rx="2" fill="#0d0d0d"/>
-  <rect x="18" y="33" width="26" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.65"/>
-  <rect x="18" y="40" width="18" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.65"/>
-  <!-- Merge badge -->
-  <circle cx="63" cy="48" r="14" fill="#0d0d0d"/>
-  <circle cx="61" cy="46" r="14" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.5"/>
-  <path d="M55 46h12M61 40v12" stroke="#0d0d0d" stroke-width="2.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" width="112" height="88" fill="none" role="img" aria-hidden="true">
+<path d="M 48 13 H 71 L 81 23 V 60 Q 81 65 76 65 H 48 Q 43 65 43 60 V 18 Q 43 13 48 13 Z" fill="#0d0d0d"/>
+<path d="M 45 10 H 68 L 78 20 V 57 Q 78 62 73 62 H 45 Q 40 62 40 57 V 15 Q 40 10 45 10 Z" fill="#ffffff" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 68 10 V 18 Q 68 20 70 20 H 78 Z" fill="#ecebe4" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 30 23 H 56 L 67 34 V 74 Q 67 79 62 79 H 30 Q 25 79 25 74 V 28 Q 25 23 30 23 Z" fill="#0d0d0d"/>
+<path d="M 27 20 H 53 L 64 31 V 71 Q 64 76 59 76 H 27 Q 22 76 22 71 V 25 Q 22 20 27 20 Z" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 53 20 V 29 Q 53 31 55 31 H 64 Z" fill="#b8f2d0" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="28.5" y="28" width="27.200000000000003" height="10.5" rx="2.5" fill="#51cf88" stroke="#0d0d0d" stroke-width="1.4"/>
+<text x="42.1" y="35.8" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="7" font-weight="900" fill="#0d0d0d" letter-spacing="0.03em">PDF</text>
+<rect x="29" y="45" width="28" height="3" rx="1.5" fill="#0d0d0d" opacity="0.85"/>
+<rect x="29" y="53" width="21.84" height="3" rx="1.5" fill="#0d0d0d" opacity="0.28"/>
+<rect x="29" y="61" width="16.8" height="3" rx="1.5" fill="#0d0d0d" opacity="0.28"/>
+<circle cx="77" cy="60" r="14" fill="#0d0d0d"/>
+<circle cx="74.5" cy="57.5" r="14" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.2"/>
+<path d="M 69 57.5 H 80 M 74.5 52 V 63" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round"/>
 </svg>

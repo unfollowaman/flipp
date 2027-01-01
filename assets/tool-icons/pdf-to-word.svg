@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
-  <!-- PDF sheet -->
-  <rect x="10" y="14" width="32" height="46" rx="5" fill="#0d0d0d"/>
-  <rect x="7" y="11" width="32" height="46" rx="5" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.5"/>
-  <rect x="13" y="21" width="20" height="3.5" rx="1.75" fill="#0d0d0d"/>
-  <rect x="13" y="28" width="16" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
-  <rect x="13" y="35" width="20" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
-  <!-- Arrow -->
-  <path d="M42 38h6m0 0l-2.8-2.8M48 38l-2.8 2.8" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Word sheet -->
-  <rect x="52" y="19" width="31" height="44" rx="5" fill="#0d0d0d"/>
-  <rect x="49" y="16" width="31" height="44" rx="5" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2.5"/>
-  <text x="64.5" y="42" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="17" font-weight="900" fill="#0d0d0d">W</text>
-  <rect x="55" y="48" width="19" height="3" rx="1.5" fill="#0d0d0d" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" width="112" height="88" fill="none" role="img" aria-hidden="true">
+<path d="M 12 19 H 35 L 45 29 V 68 Q 45 73 40 73 H 12 Q 7 73 7 68 V 24 Q 7 19 12 19 Z" fill="#0d0d0d"/>
+<path d="M 9 16 H 32 L 42 26 V 65 Q 42 70 37 70 H 9 Q 4 70 4 65 V 21 Q 4 16 9 16 Z" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 32 16 V 24 Q 32 26 34 26 H 42 Z" fill="#e4e0cb" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="10.5" y="24" width="24" height="10.5" rx="2.5" fill="#f8e548" stroke="#0d0d0d" stroke-width="1.4"/>
+<text x="22.5" y="31.8" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="7" font-weight="900" fill="#0d0d0d" letter-spacing="0.03em">PDF</text>
+<rect x="11" y="41" width="24" height="3" rx="1.5" fill="#0d0d0d" opacity="0.85"/>
+<rect x="11" y="49" width="18.72" height="3" rx="1.5" fill="#0d0d0d" opacity="0.28"/>
+<rect x="11" y="57" width="14.399999999999999" height="3" rx="1.5" fill="#0d0d0d" opacity="0.28"/>
+<path d="M 51 44 H 61 M 56.8 39.8 L 61 44 L 56.8 48.2" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 76 19 H 99 L 109 29 V 68 Q 109 73 104 73 H 76 Q 71 73 71 68 V 24 Q 71 19 76 19 Z" fill="#0d0d0d"/>
+<path d="M 73 16 H 96 L 106 26 V 65 Q 106 70 101 70 H 73 Q 68 70 68 65 V 21 Q 68 16 73 16 Z" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 96 16 V 24 Q 96 26 98 26 H 106 Z" fill="#b9e1ff" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="76" y="34" width="22" height="17" rx="3" fill="#ffffff" stroke="#0d0d0d" stroke-width="1.6"/>
+<text x="87" y="47" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="13" font-weight="900" fill="#0d0d0d">W</text>
+<rect x="76" y="56" width="20" height="3" rx="1.5" fill="#0d0d0d" opacity="0.55"/>
 </svg>

@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
-  <!-- Card 1 -->
-  <rect x="11" y="14" width="28" height="38" rx="5" fill="#0d0d0d"/>
-  <rect x="8" y="11" width="28" height="38" rx="5" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.5"/>
-  <text x="22" y="35" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="16" font-weight="900" fill="#0d0d0d">1</text>
-  <!-- Card 2 -->
-  <rect x="53" y="26" width="28" height="38" rx="5" fill="#0d0d0d"/>
-  <rect x="50" y="23" width="28" height="38" rx="5" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2.5"/>
-  <text x="64" y="47" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="16" font-weight="900" fill="#0d0d0d">2</text>
-  <!-- Swap arcs -->
-  <path d="M41 18c8 0 15 3 18 10" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-  <path d="M54 26l5 2 1-5" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <path d="M45 56c-8 0-15-3-18-10" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-  <path d="M32 48l-5-2-1 5" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" width="112" height="88" fill="none" role="img" aria-hidden="true">
+<path d="M 24 15 H 44 L 53 24 V 56 Q 53 61 48 61 H 24 Q 19 61 19 56 V 20 Q 19 15 24 15 Z" fill="#0d0d0d"/>
+<path d="M 21 12 H 41 L 50 21 V 53 Q 50 58 45 58 H 21 Q 16 58 16 53 V 17 Q 16 12 21 12 Z" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 41 12 V 19 Q 41 21 43 21 H 50 Z" fill="#e4d231" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="33" y="42" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="18" font-weight="900" fill="#0d0d0d">1</text>
+<path d="M 70 29 H 90 L 99 38 V 70 Q 99 75 94 75 H 70 Q 65 75 65 70 V 34 Q 65 29 70 29 Z" fill="#0d0d0d"/>
+<path d="M 67 26 H 87 L 96 35 V 67 Q 96 72 91 72 H 67 Q 62 72 62 67 V 31 Q 62 26 67 26 Z" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 87 26 V 33 Q 87 35 89 35 H 96 Z" fill="#5aaee8" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="79" y="56" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="18" font-weight="900" fill="#0d0d0d">2</text>
+<path d="M 56 17 C 66 14 75 16 80 21" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 75.5 21.2 L 80.3 21.4 L 80.1 16.6" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 55 67 C 45 70 36 68 31 63" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M 35.5 62.8 L 30.7 62.6 L 30.9 67.4" stroke="#0d0d0d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

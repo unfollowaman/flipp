@@ -1,13 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 76" width="88" height="76" fill="none" role="img" aria-hidden="true">
-  <!-- PDF sheet -->
-  <rect x="11" y="15" width="32" height="44" rx="5" fill="#0d0d0d"/>
-  <rect x="8" y="12" width="32" height="44" rx="5" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.5"/>
-  <rect x="14" y="22" width="20" height="3.5" rx="1.75" fill="#0d0d0d"/>
-  <rect x="14" y="29" width="15" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
-  <rect x="14" y="36" width="18" height="3.5" rx="1.75" fill="#0d0d0d" opacity="0.55"/>
-  <!-- Output PNG frame -->
-  <rect x="44" y="24" width="38" height="34" rx="6" fill="#0d0d0d"/>
-  <rect x="41" y="21" width="38" height="34" rx="6" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.5"/>
-  <circle cx="53" cy="32" r="4" fill="#ffffff" stroke="#0d0d0d" stroke-width="2"/>
-  <path d="M45 51l9-10 7 7 5-5 9 8H45z" fill="#72c2fa" stroke="#0d0d0d" stroke-width="2" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 88" width="112" height="88" fill="none" role="img" aria-hidden="true">
+<path d="M 12 19 H 35 L 45 29 V 68 Q 45 73 40 73 H 12 Q 7 73 7 68 V 24 Q 7 19 12 19 Z" fill="#0d0d0d"/>
+<path d="M 9 16 H 32 L 42 26 V 65 Q 42 70 37 70 H 9 Q 4 70 4 65 V 21 Q 4 16 9 16 Z" fill="#fefdf4" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 32 16 V 24 Q 32 26 34 26 H 42 Z" fill="#e4e0cb" stroke="#0d0d0d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="10.5" y="24" width="24" height="10.5" rx="2.5" fill="#f8e548" stroke="#0d0d0d" stroke-width="1.4"/>
+<text x="22.5" y="31.8" text-anchor="middle" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="7" font-weight="900" fill="#0d0d0d" letter-spacing="0.03em">PDF</text>
+<rect x="11" y="41" width="24" height="3" rx="1.5" fill="#0d0d0d" opacity="0.85"/>
+<rect x="11" y="49" width="18.72" height="3" rx="1.5" fill="#0d0d0d" opacity="0.28"/>
+<rect x="11" y="57" width="14.399999999999999" height="3" rx="1.5" fill="#0d0d0d" opacity="0.28"/>
+<path d="M 51 44 H 61 M 56.8 39.8 L 61 44 L 56.8 48.2" stroke="#0d0d0d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="71" y="25" width="38" height="42" rx="6" fill="#0d0d0d"/>
+<rect x="68" y="22" width="38" height="42" rx="6" fill="#f8e548" stroke="#0d0d0d" stroke-width="2.2"/>
+<rect x="73" y="27" width="28" height="32" rx="3" fill="#ffffff" stroke="#0d0d0d" stroke-width="1.6"/>
+<circle cx="80.84" cy="37.88" r="3.9200000000000004" fill="#ffffff" stroke="#0d0d0d" stroke-width="1.6"/>
+<path d="M 73 57 L 82.52 42.36 L 90.36 51.96 L 95.12 44.92 L 101 57 Z" fill="#72c2fa" stroke="#0d0d0d" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>
