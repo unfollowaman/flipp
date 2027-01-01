@@ -351,12 +351,25 @@ test('All 34 HTML pages include Genie transition scripts and 32 subpages include
   }
 });
 
-test('resolveParentBackUrl maps tool/blog/top-level routes cleanly', () => {
+test('resolveParentBackUrl maps tool/blog/top-level routes cleanly and respects same-origin referrer', () => {
   globalThis.window = { location: { href: 'https://example.com/tools/merge-pdf/' } };
   assert.equal(navLib.resolveParentBackUrl('/tools/merge-pdf/'), 'https://example.com/tools/');
+  assert.equal(
+    navLib.resolveParentBackUrl('/tools/merge-pdf/', null, 'https://example.com/'),
+    'https://example.com/'
+  );
+  assert.equal(
+    navLib.resolveParentBackUrl('/tools/merge-pdf/', null, 'https://other-site.com/'),
+    'https://example.com/tools/'
+  );
   globalThis.window.location.href = 'https://example.com/blog/local-processing/';
   assert.equal(navLib.resolveParentBackUrl('/blog/local-processing/'), 'https://example.com/blog/');
   globalThis.window.location.href = 'https://example.com/tools/';
   assert.equal(navLib.resolveParentBackUrl('/tools/', { getAttribute: () => '../' }), 'https://example.com/');
   delete globalThis.window;
+
+  const navSrc = fs.readFileSync(path.join(ROOT, 'js/genie-navigation.js'), 'utf8');
+  assert.equal(navSrc.includes('launchFromCard'), false, 'Card taps should not trigger Genie launch animation');
+  assert.equal(navSrc.includes('triggerCardPopRecoil'), false, 'Card pop recoil should not run on card launch');
+  assert.ok(navSrc.includes('triggerBackExit'), 'Top Back button should trigger Forward Genie exit');
 });

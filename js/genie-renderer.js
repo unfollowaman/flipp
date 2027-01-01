@@ -63,7 +63,8 @@
     '  float dBottom = (1.0 - v_uv.y) * u_plumeHeight;',
     '  float rx = min(u_cornerRadius, 0.5 * min(v_rowSize.x, u_plumeHeight));',
     '  vec2 q = vec2(min(dLeft, dRight), min(dTop, dBottom));',
-    '  float cornerSdf = length(max(vec2(rx) - q, 0.0)) - rx;',
+    '  vec2 d = vec2(rx) - q;',
+    '  float cornerSdf = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - rx;',
     '  float circleSdf = length(v_screenPos - u_throatCenter) - u_throatRadius;',
     '  float upperMask = smoothstep(u_throatCenter.y + u_throatRadius, u_throatCenter.y - u_throatRadius * 0.15, v_screenPos.y);',
     '  float throatSdf = mix(cornerSdf, circleSdf, u_throatT * upperMask);',
@@ -73,7 +74,7 @@
     '  vec3 finalRgb = mix(shadedRgb, u_rimColor.rgb, rimLine * u_rimColor.a);',
     '  float finalAlpha = clamp(baseColor.a * u_alpha * aaCoverage, 0.0, 1.0);',
     '  if (finalAlpha <= 0.002) discard;',
-    '  gl_FragColor = vec4(finalRgb, finalAlpha);',
+    '  gl_FragColor = vec4(finalRgb * finalAlpha, finalAlpha);',
     '}'
   ].join('\n');
 
@@ -151,9 +152,9 @@
       gl = meshCanvas.getContext('webgl', {
         alpha: true,
         antialias: true,
-        premultipliedAlpha: false,
+        premultipliedAlpha: true,
         preserveDrawingBuffer: false
-      }) || meshCanvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false });
+      }) || meshCanvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: true });
     } catch (_) {
       gl = null;
     }
@@ -359,7 +360,7 @@
     function renderPlumeWebGL(plume, ws, vw, vh, darkMode) {
       gl.useProgram(program);
       gl.enable(gl.BLEND);
-      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       fillRowSizesBuffer(ws);
 
