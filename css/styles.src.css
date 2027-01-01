@@ -6043,4 +6043,132 @@ for Dynamic UI Sections */
   }
 }
 
+/* ==============================
+   Navigation Back Button & Genie Transition Host
+   ============================== */
+.nav-back-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+.nav-back-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.nav-back-btn:hover {
+  background: var(--yellow);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 var(--black);
+}
+.nav-back-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 var(--black);
+}
+.nav-back-btn:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 2px;
+}
+@media (max-width: 460px) {
+  .nav-back-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+  .nav-back-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-back-btn {
+    transition: none;
+  }
+}
+
+html.genie-detail-open {
+  overflow: hidden;
+}
+.genie-detail-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 99990;
+  background: var(--white);
+  opacity: 0;
+  pointer-events: none;
+}
+.genie-detail-frame.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.genie-backdrop-frame {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  z-index: 99985;
+  background: var(--white);
+  opacity: 0;
+  pointer-events: none;
+}
+.genie-backdrop-frame.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.genie-transition-host {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+  pointer-events: none;
+  overflow: hidden;
+}
+.genie-layer-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.genie-midflight-back-trap {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 100000;
+  opacity: 0;
+}
+.genie-midflight-back-trap[hidden] {
+  display: none;
+}
+
+
 
