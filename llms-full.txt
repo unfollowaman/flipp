@@ -1,0 +1,86 @@
+# Flipp — Full AI Agent Integration Reference
+
+> Machine-first guide for connecting Claude, Cursor, LangGraph, Gemini/Chrome WebMCP, and automated pipelines to Flipp PDF tools.
+
+## 1. Quick-Start Client Configurations
+
+### Option A: Local Zero-Upload MCP (`stdio`) — Recommended for Sensitive Files
+Runs 100% locally via `mcp/flipp-mcp.js`. Supports `inputPath` / `inputPaths` / `imagePaths` / `outputPath` so large PDFs stay on disk instead of bloating your context window.
+
+```json
+{
+  "mcpServers": {
+    "flipp-pdf-local": {
+      "command": "npx",
+      "args": ["-y", "flipp-pdf-mcp"]
+    }
+  }
+}
+```
+
+Optional workspace confinement: `node mcp/flipp-mcp.js --root /path/to/allowed/folder`
+
+### Option B: Remote Streamable HTTP MCP (`/mcp`)
+Stateless in-memory JSON-RPC 2.0 endpoint. Zero disk persistence.
+
+```json
+{
+  "mcpServers": {
+    "flipp-pdf": {
+      "type": "http",
+      "url": "https://tryflipp.pages.dev/mcp"
+    }
+  }
+}
+```
+
+### Option C: Browser Agents (WebMCP + `window.FlippAgent`)
+When visiting Flipp in Chromium/Playwright:
+- Standard WebMCP tools are registered automatically on `document.modelContext` (and `navigator.modelContext` fallback).
+- Any automation script can also call `await window.FlippAgent.invoke(toolId, params)` directly in-page with 100% local browser execution:
+  - `window.FlippAgent.listTools()`
+  - `await window.FlippAgent.invoke('merge-pdf', { files: [{ dataBase64 }, { dataBase64 }] })`
+  - `await window.FlippAgent.invoke('pdf-to-text', { dataBase64 })` (on `/tools/pdf-to-text/`)
+
+### Option D: OpenAPI 3.1 REST Calls
+- Catalog: `GET /api/v1/tools`
+- Spec: `GET /openapi.json`
+- Execute: `POST /api/v1/tools/{toolId}` (`Content-Type: application/json`)
+
+```json
+POST /api/v1/tools/text-to-pdf
+{
+  "text": "Quarterly Summary\nPrepared automatically.",
+  "title": "Summary",
+  "pageSize": "A4",
+  "outputFilename": "summary.pdf"
+}
+```
+
+## 2. Callable Tool Catalog (`POST /api/v1/tools/{toolId}` & MCP `tools/call`)
+
+| REST `toolId` | MCP `name` | Required Params | Optional Params |
+| :--- | :--- | :--- | :--- |
+| `inspect-pdf` | `inspect_pdf` | `dataBase64` (or `inputPath` in stdio) | `filename` |
+| `merge-pdf` | `merge_pdf` | `files: [{ dataBase64 }]` (min 2; or `inputPaths`) | `outputFilename`, `outputPath` |
+| `split-pdf` | `split_pdf` | `dataBase64` | `mode` (`range` \| `every_n`), `startPage`, `endPage`, `everyN` |
+| `delete-pdf-pages` | `delete_pdf_pages` | `dataBase64`, `pagesToDelete: number[]` | `outputFilename` |
+| `rearrange-pdf` | `rearrange_pdf` | `dataBase64`, `order: number[]` | `rotations: { "1": 90 }`, `outputFilename` |
+| `compress-pdf` | `compress_pdf` | `dataBase64` | `outputFilename` |
+| `add-watermark` | `add_watermark` | `dataBase64`, `text` | `opacity`, `fontSize`, `rotation`, `colorHex`, `position` |
+| `add-page-numbers` | `add_page_numbers` | `dataBase64` | `position`, `format`, `startNumber`, `fontSize`, `colorHex` |
+| `text-to-pdf` | `text_to_pdf` | `text` | `title`, `pageSize` (`A4` \| `Letter`), `fontSize`, `margin` |
+| `images-to-pdf` | `images_to_pdf` | `images: [{ dataBase64 }]` (or `imagePaths`) | `pageSize` (`fit` \| `A4` \| `Letter`), `margin` |
+| `sign-pdf` | `sign_pdf` | `dataBase64` + (`signatureImageBase64` \| `signatureText`) | `pageNumber`, `x`, `y`, `width`, `height` |
+| `edit-pdf` | `edit_pdf` | `dataBase64`, `annotations: [{ type, pageNumber, x, y, ... }]` | `outputFilename` |
+| `unlock-pdf` | `unlock_pdf` | `dataBase64` | `outputFilename` |
+| `pdf-to-text` | `pdf_to_text` | `dataBase64` (Browser WebMCP on `/tools/pdf-to-text/`) | — |
+| `pdf-to-png` | `pdf_to_png` | `dataBase64` (Browser WebMCP on `/tools/pdf-to-png/`) | `scale`, `maxPages` |
+
+## 3. Limits, Privacy & Error Schema
+
+- **Limits**: 25 MB per single file, 50 MB total request payload, max 50 files per merge/split batch.
+- **Privacy**:
+  - Browser (`WebMCP` / `window.FlippAgent`) and Local MCP (`flipp-pdf-mcp`) run 100% on-device with zero network transfer.
+  - Remote `/mcp` and `/api/v1/*` execute statelessly in memory (`X-Flipp-Processing: stateless-in-memory-zero-storage`) and never write documents to disk or logs.
+- **Structured Errors**: `{ "ok": false, "error": { "code": "...", "message": "...", "hint": "..." } }`

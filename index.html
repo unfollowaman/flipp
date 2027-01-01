@@ -18,6 +18,10 @@
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://tryflipp.pages.dev/" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM &amp; Agent Guide" />
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full Agent Tool Specification" />
+    <link rel="describedby" type="application/json" href="/.well-known/agent-card.json" />
+    <link rel="service-desc" type="application/json" href="/openapi.json" />
     <meta
       property="og:title"
       content="Flipp — Free PDF Tools That Never Leave Your Browser"
@@ -88,14 +92,23 @@
         "operatingSystem": "Any",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
-          "Edit PDF",
-          "PDF to PNG Converter",
-          "Images to PDF Converter",
-          "Merge PDF",
-          "Split PDF",
-          "Delete PDF Pages",
-          "Protect PDF",
-          "Add Page Numbers"
+                  "Edit PDF",
+                  "PDF to Word Converter",
+                  "PDF to PNG Converter",
+                  "Images to PDF Converter",
+                  "Merge PDF",
+                  "Split PDF",
+                  "Compress PDF",
+                  "Protect PDF",
+                  "Unlock PDF",
+                  "Add Page Numbers",
+                  "Text to PDF",
+                  "PDF to Text Extractor",
+                  "Delete PDF Pages",
+                  "Rearrange PDF Pages",
+                  "Add Watermark",
+                  "Sign PDF",
+                  "WebMCP & MCP Agent Bridge"
         ]
       }
     </script>
@@ -1069,5 +1082,7 @@
     <script src="./js/scroll-reveal.js?v=dd11ea21" defer></script>
     <script src="./js/header-nav.js?v=b1d29506" defer></script>
     <script src="/js/card-reveal.js?v=bbaa739d" defer></script>
+
+    <script src="./js/agent-bridge.js?v=5e46c960" defer></script>
 
 </html>

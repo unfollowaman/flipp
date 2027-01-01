@@ -1,6 +1,8 @@
 # Cloudflare Pages deployment ignore rules
 node_modules/
 tests/
+lib/
+mcp/
 .git/
 design-assets/
 website-favicons/

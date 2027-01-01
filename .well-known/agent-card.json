@@ -1,0 +1,136 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Flipp PDF Toolkit",
+  "description": "Free, privacy-first PDF manipulation utility for both humans and AI agents. Runs 100% locally in-browser (WebMCP) and via local stdio MCP (flipp-pdf-mcp), plus stateless in-memory HTTP MCP (/mcp) and REST (/api/v1/tools).",
+  "url": "https://tryflipp.pages.dev",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Flipp",
+    "url": "https://tryflipp.pages.dev/about/"
+  },
+  "documentationUrl": "https://tryflipp.pages.dev/llms.txt",
+  "iconUrl": "https://tryflipp.pages.dev/favicon.png",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "securitySchemes": {
+    "none": {
+      "type": "open"
+    }
+  },
+  "defaultInputModes": ["application/json", "application/pdf", "image/png", "image/jpeg", "text/plain"],
+  "defaultOutputModes": ["application/json", "application/pdf", "text/plain"],
+  "interfaces": [
+    {
+      "type": "mcp-streamable-http",
+      "url": "https://tryflipp.pages.dev/mcp"
+    },
+    {
+      "type": "openapi-rest",
+      "url": "https://tryflipp.pages.dev/openapi.json"
+    },
+    {
+      "type": "mcp-stdio",
+      "command": "npx",
+      "args": ["flipp-pdf-mcp"]
+    },
+    {
+      "type": "webmcp-browser",
+      "api": "document.modelContext"
+    }
+  ],
+  "skills": [
+    {
+      "id": "inspect-pdf",
+      "name": "Inspect PDF Metadata & Pages",
+      "description": "Returns page count, per-page width/height in PDF points, rotation, and metadata.",
+      "tags": ["pdf", "inspect", "metadata", "pages"]
+    },
+    {
+      "id": "merge-pdf",
+      "name": "Merge PDFs",
+      "description": "Combines multiple PDF documents in the specified order into a single PDF.",
+      "tags": ["pdf", "merge", "combine"]
+    },
+    {
+      "id": "split-pdf",
+      "name": "Split PDF",
+      "description": "Extracts a page range or splits a PDF into fixed N-page chunks.",
+      "tags": ["pdf", "split", "extract"]
+    },
+    {
+      "id": "delete-pdf-pages",
+      "name": "Delete PDF Pages",
+      "description": "Removes specified 1-based page numbers from a PDF.",
+      "tags": ["pdf", "delete", "trim"]
+    },
+    {
+      "id": "rearrange-pdf",
+      "name": "Rearrange & Rotate PDF Pages",
+      "description": "Reorders and rotates pages inside a PDF document.",
+      "tags": ["pdf", "reorder", "rotate"]
+    },
+    {
+      "id": "compress-pdf",
+      "name": "Compress PDF",
+      "description": "Reduces structural PDF overhead using compressed object streams.",
+      "tags": ["pdf", "compress", "optimize"]
+    },
+    {
+      "id": "add-watermark",
+      "name": "Add PDF Watermark",
+      "description": "Applies customizable diagonal, top, bottom, or centered text watermarks across pages.",
+      "tags": ["pdf", "watermark", "stamp"]
+    },
+    {
+      "id": "add-page-numbers",
+      "name": "Add Page Numbers",
+      "description": "Stamps configurable sequential page numbers onto PDF pages.",
+      "tags": ["pdf", "pagination", "numbering"]
+    },
+    {
+      "id": "text-to-pdf",
+      "name": "Text to PDF",
+      "description": "Generates a formatted, multi-page PDF from plain text.",
+      "tags": ["pdf", "text", "convert"]
+    },
+    {
+      "id": "images-to-pdf",
+      "name": "Images to PDF",
+      "description": "Combines PNG and JPEG images into a single PDF document.",
+      "tags": ["pdf", "images", "png", "jpeg"]
+    },
+    {
+      "id": "sign-pdf",
+      "name": "Sign PDF",
+      "description": "Places a PNG/JPEG signature image or typed signature onto a PDF page.",
+      "tags": ["pdf", "sign", "signature"]
+    },
+    {
+      "id": "edit-pdf",
+      "name": "Edit & Annotate PDF",
+      "description": "Adds text and rectangle/highlight overlays onto specific PDF pages.",
+      "tags": ["pdf", "edit", "annotate"]
+    },
+    {
+      "id": "unlock-pdf",
+      "name": "Unlock PDF",
+      "description": "Removes owner permission restrictions from PDF documents.",
+      "tags": ["pdf", "unlock", "permissions"]
+    },
+    {
+      "id": "pdf-to-text",
+      "name": "PDF to Text (Browser WebMCP)",
+      "description": "Extracts plain text and runs local OCR on PDF documents in-browser.",
+      "tags": ["pdf", "ocr", "text", "extract"]
+    },
+    {
+      "id": "pdf-to-png",
+      "name": "PDF to PNG (Browser WebMCP)",
+      "description": "Renders PDF pages to high-resolution PNG images locally in-browser.",
+      "tags": ["pdf", "png", "render"]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { createAgentRouter } = require('./lib/agent-http.js');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -67,7 +68,7 @@ app.use((req, res, next) => {
   next();
 });
 
-// Prevent exposing internal server/repo files
+// Prevent exposing internal server/repo files while explicitly allowing /.well-known/*
 const BLOCKED_FILES = new Set([
   '/server.js',
   '/package.json',
@@ -84,13 +85,18 @@ const BLOCKED_PREFIXES = [
   '/tests',
   '/docs',
   '/artifacts',
+  '/lib',
+  '/scripts',
 ];
 
 app.use((req, res, next) => {
   const p = req.path;
+  const isWellKnown = p === '/.well-known' || p.startsWith('/.well-known/');
+  const hasDotSegment = !isWellKnown && p.split('/').some((seg) => seg.startsWith('.') && seg.length > 0);
   if (
-    p.split('/').some((seg) => seg.startsWith('.') && seg.length > 0) ||
+    hasDotSegment ||
     BLOCKED_FILES.has(p) ||
+    p.startsWith('/mcp/') ||
     BLOCKED_PREFIXES.some((prefix) => p === prefix || p.startsWith(`${prefix}/`)) ||
     p.endsWith('.md')
   ) {
@@ -98,6 +104,9 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+// Agent compatibility layer: /.well-known/*, /mcp, /api/v1/*, /openapi.json, Accept: text/markdown
+app.use(createAgentRouter());
 
 app.use(
   express.static(ROOT_DIR, {
@@ -111,6 +120,10 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(ROOT_DIR, '404.html'));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Flipp static server running at http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Flipp server running at http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;

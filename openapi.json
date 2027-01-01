@@ -1,0 +1,1312 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Flipp PDF Agent API",
+    "version": "1.0.0",
+    "description": "Stateless, zero-storage HTTP API & Streamable MCP bridge for Flipp PDF utilities. Browser UI remains 100% client-side; remote HTTP calls execute in RAM and never persist files."
+  },
+  "servers": [
+    {
+      "url": "https://tryflipp.pages.dev"
+    }
+  ],
+  "paths": {
+    "/api/v1/tools": {
+      "get": {
+        "summary": "List all available agent-callable PDF tools and JSON Schemas",
+        "operationId": "listTools",
+        "responses": {
+          "200": {
+            "description": "Catalog of available PDF tools",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/inspect-pdf": {
+      "post": {
+        "summary": "Inspect PDF Metadata & Pages",
+        "description": "Inspects a PDF document and returns page count, per-page dimensions (pt), rotation, and metadata. Runs statelessly in memory with zero file storage.",
+        "operationId": "inspect_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded PDF file contents."
+                  },
+                  "filename": {
+                    "type": "string",
+                    "description": "Optional original filename."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/merge-pdf": {
+      "post": {
+        "summary": "Merge PDFs",
+        "description": "Combines two or more PDF documents in the provided order into a single PDF. Runs statelessly in memory with zero file storage.",
+        "operationId": "merge_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "files"
+                ],
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 50,
+                    "description": "Ordered array of PDF objects to merge.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "dataBase64"
+                      ],
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "outputFilename": {
+                    "type": "string",
+                    "description": "Optional output filename (default: merged.pdf)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/split-pdf": {
+      "post": {
+        "summary": "Split PDF",
+        "description": "Extracts a specific page range or splits a PDF into chunks of N pages. Runs statelessly in memory with zero file storage.",
+        "operationId": "split_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "range",
+                      "every_n"
+                    ],
+                    "default": "range",
+                    "description": "Split by single page range or fixed page chunks."
+                  },
+                  "startPage": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "1-based start page for range mode."
+                  },
+                  "endPage": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "1-based inclusive end page for range mode."
+                  },
+                  "everyN": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "description": "Pages per chunk when mode is every_n."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/delete-pdf-pages": {
+      "post": {
+        "summary": "Delete PDF Pages",
+        "description": "Removes specified 1-based page numbers from a PDF document. Runs statelessly in memory with zero file storage.",
+        "operationId": "delete_pdf_pages",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64",
+                  "pagesToDelete"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "pagesToDelete": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "description": "Array of 1-based page numbers to remove."
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/rearrange-pdf": {
+      "post": {
+        "summary": "Rearrange & Rotate PDF Pages",
+        "description": "Reorders and optionally rotates pages of a PDF using a 1-based page order list. Runs statelessly in memory with zero file storage.",
+        "operationId": "rearrange_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64",
+                  "order"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "order": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "description": "Target order of 1-based source page numbers (e.g., [3, 1, 2])."
+                  },
+                  "rotations": {
+                    "type": "object",
+                    "description": "Optional map of 1-based page number string to clockwise rotation degrees (0, 90, 180, 270)."
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/compress-pdf": {
+      "post": {
+        "summary": "Compress PDF Structure",
+        "description": "Re-packs PDF streams cleanly with object streams enabled to reduce structural overhead. Runs statelessly in memory with zero file storage.",
+        "operationId": "compress_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/add-watermark": {
+      "post": {
+        "summary": "Add Text Watermark to PDF",
+        "description": "Overlays a customizable text watermark across all pages of a PDF. Runs statelessly in memory with zero file storage.",
+        "operationId": "add_watermark",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64",
+                  "text"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "description": "Watermark text."
+                  },
+                  "opacity": {
+                    "type": "number",
+                    "minimum": 0.05,
+                    "maximum": 1,
+                    "default": 0.3
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "minimum": 8,
+                    "maximum": 144,
+                    "default": 42
+                  },
+                  "rotation": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180,
+                    "default": -35
+                  },
+                  "colorHex": {
+                    "type": "string",
+                    "default": "#666666"
+                  },
+                  "position": {
+                    "type": "string",
+                    "enum": [
+                      "center",
+                      "top",
+                      "bottom"
+                    ],
+                    "default": "center"
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/add-page-numbers": {
+      "post": {
+        "summary": "Add Page Numbers to PDF",
+        "description": "Stamps sequential page numbers onto every page of a PDF document. Runs statelessly in memory with zero file storage.",
+        "operationId": "add_page_numbers",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "position": {
+                    "type": "string",
+                    "enum": [
+                      "bottom-center",
+                      "bottom-right",
+                      "bottom-left",
+                      "top-center",
+                      "top-right",
+                      "top-left"
+                    ],
+                    "default": "bottom-center"
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "number",
+                      "page_of_total",
+                      "page_dash"
+                    ],
+                    "default": "page_of_total"
+                  },
+                  "startNumber": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 1
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "minimum": 6,
+                    "maximum": 48,
+                    "default": 11
+                  },
+                  "colorHex": {
+                    "type": "string",
+                    "default": "#111111"
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/text-to-pdf": {
+      "post": {
+        "summary": "Convert Text to PDF",
+        "description": "Generates a cleanly paginated multi-page PDF from plain text. Runs statelessly in memory with zero file storage.",
+        "operationId": "text_to_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Plain text content to render into PDF."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Optional PDF document title metadata."
+                  },
+                  "pageSize": {
+                    "type": "string",
+                    "enum": [
+                      "A4",
+                      "Letter"
+                    ],
+                    "default": "A4"
+                  },
+                  "fontSize": {
+                    "type": "number",
+                    "minimum": 8,
+                    "maximum": 36,
+                    "default": 12
+                  },
+                  "margin": {
+                    "type": "number",
+                    "minimum": 18,
+                    "maximum": 120,
+                    "default": 48
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/images-to-pdf": {
+      "post": {
+        "summary": "Convert Images to PDF",
+        "description": "Combines one or more PNG or JPEG images into a single PDF document. Runs statelessly in memory with zero file storage.",
+        "operationId": "images_to_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "images"
+                ],
+                "properties": {
+                  "images": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "dataBase64"
+                      ],
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "pageSize": {
+                    "type": "string",
+                    "enum": [
+                      "fit",
+                      "A4",
+                      "Letter"
+                    ],
+                    "default": "fit"
+                  },
+                  "margin": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 96,
+                    "default": 24
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/sign-pdf": {
+      "post": {
+        "summary": "Sign PDF",
+        "description": "Places an image signature (PNG/JPEG) or typed signature text onto a PDF page. Runs statelessly in memory with zero file storage.",
+        "operationId": "sign_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "signatureImageBase64": {
+                    "type": "string",
+                    "description": "Optional PNG/JPEG signature image base64."
+                  },
+                  "signatureText": {
+                    "type": "string",
+                    "description": "Fallback or typed signature text."
+                  },
+                  "pageNumber": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "default": 1
+                  },
+                  "x": {
+                    "type": "number",
+                    "default": 72,
+                    "description": "Distance from left edge in PDF points."
+                  },
+                  "y": {
+                    "type": "number",
+                    "default": 72,
+                    "description": "Distance from bottom edge in PDF points."
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 24,
+                    "maximum": 600,
+                    "default": 160
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 16,
+                    "maximum": 400,
+                    "default": 56
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/edit-pdf": {
+      "post": {
+        "summary": "Annotate & Edit PDF",
+        "description": "Adds structured text or rectangle/highlight annotations onto PDF pages. Runs statelessly in memory with zero file storage.",
+        "operationId": "edit_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64",
+                  "annotations"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded source PDF."
+                  },
+                  "annotations": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "pageNumber",
+                        "x",
+                        "y"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "text",
+                            "rect"
+                          ]
+                        },
+                        "pageNumber": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "fontSize": {
+                          "type": "number",
+                          "minimum": 6,
+                          "maximum": 96
+                        },
+                        "width": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 2000
+                        },
+                        "height": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 2000
+                        },
+                        "colorHex": {
+                          "type": "string"
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0.05,
+                          "maximum": 1
+                        }
+                      }
+                    }
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    },
+    "/api/v1/tools/unlock-pdf": {
+      "post": {
+        "summary": "Unlock Restricted PDF",
+        "description": "Removes owner-permission restrictions from PDF files when readable without a user open password. Runs statelessly in memory with zero file storage.",
+        "operationId": "unlock_pdf",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "dataBase64"
+                ],
+                "properties": {
+                  "dataBase64": {
+                    "type": "string",
+                    "description": "Base64-encoded PDF."
+                  },
+                  "outputFilename": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Processed PDF output or inspection metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tool": {
+                      "type": "string"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "filename": {
+                          "type": "string"
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "dataBase64": {
+                          "type": "string"
+                        },
+                        "byteLength": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed PDF payload"
+          },
+          "413": {
+            "description": "File payload exceeds size limit (25 MB per file / 50 MB total)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,56 +1,54 @@
 # Flipp
 
-> Flipp is a free, privacy-first, browser-based PDF toolkit. All file processing happens 100% locally in the user's browser using WebAssembly and Web APIs. No files are uploaded to any server.
+> Flipp is a free, privacy-first PDF toolkit for both humans and AI agents. In the browser, all 16 tools execute 100% locally via WebAssembly/JS and expose WebMCP (`document.modelContext`) + `window.FlippAgent`. For external coding and workflow agents, Flipp provides a local zero-upload stdio MCP server (`flipp-pdf-mcp`), a stateless in-memory Streamable HTTP MCP endpoint (`/mcp`), and an OpenAPI 3.1 REST API (`/api/v1/tools`).
 
-## Overview
+## Agent Integration Interfaces
 
-Flipp provides browser-based PDF manipulation tools designed for complete privacy and security. Unlike server-side PDF services, Flipp never transmits, stores, or logs your documents or personal data.
+- **Browser Agents (WebMCP — 100% Local)**: Open any tool page or `/tools/` to invoke registered tools on `document.modelContext` (or `window.FlippAgent.invoke(toolId, params)`). Zero network uploads.
+- **Local Coding / Desktop Agents (`stdio` MCP — 100% Local)**: Run `npx flipp-pdf-mcp` (or `node mcp/flipp-mcp.js`) for direct local file path processing (`inputPath` / `inputPaths` / `outputPath`) without putting large PDFs into context windows.
+- **Remote / Cloud Agents (Streamable HTTP MCP — Stateless In-Memory)**: `POST /mcp` (JSON-RPC 2.0 `initialize`, `tools/list`, `tools/call`). Files are processed in RAM and never stored on disk.
+- **OpenAPI 3.1 REST API (Stateless In-Memory)**: `GET /api/v1/tools`, `POST /api/v1/tools/{toolId}`, and `GET /openapi.json`.
+- **Markdown Content Negotiation**: Send `Accept: text/markdown` on any public HTML URL to receive clean Markdown without HTML chrome.
 
-- **Primary Purpose:** Provide fast, secure, and private PDF editing, conversion, and utility tools directly in the browser.
-- **Privacy Guarantee:** 100% client-side execution—your files never leave your device.
-- **Cost & Access:** Free, no registration or account required, no file size limits or paywalls.
+## Machine Discovery Files
 
-## Main Website Sections
+- [Full Agent Reference & Tool Schemas](/llms-full.txt) — Complete JSON Schemas, MCP config snippets, and REST examples.
+- [A2A Agent Card](/.well-known/agent-card.json) — Agent-to-Agent identity, skills, and interface bindings.
+- [MCP Server Card](/.well-known/mcp/server-card.json) — Streamable HTTP + stdio transport metadata.
+- [OpenAPI 3.1 Specification](/openapi.json) — Full REST schema for all callable PDF endpoints.
+- [AI Resource Catalog](/.well-known/ai-catalog.json) — Unified discovery index.
 
-- [Flipp Homepage](https://tryflipp.pages.dev/) — Main page and quick access to all PDF tools.
-- [Tools Index](https://tryflipp.pages.dev/tools/) — Complete directory of all online PDF utility tools.
-- [Blog](https://tryflipp.pages.dev/blog/) — Articles, technical comparisons, and privacy guides.
-- [About Flipp](https://tryflipp.pages.dev/about/) — Mission, client-side technology stack, and security architecture.
-- [Privacy Policy](https://tryflipp.pages.dev/privacy-policy/) — Privacy details and zero-server file processing guarantee.
-
-## Available PDF Tools
+## Available PDF Tools (All 16 Tools)
 
 ### Conversion Tools
-- [PDF to Word](https://tryflipp.pages.dev/tools/pdf-to-word/) — Convert PDF documents to editable Word (.docx) files.
-- [PDF to PNG](https://tryflipp.pages.dev/tools/pdf-to-png/) — Convert PDF pages into high-resolution PNG or JPG images.
-- [Images to PDF](https://tryflipp.pages.dev/tools/images-to-pdf/) — Convert JPG, PNG, and WebP images into PDF documents.
-- [PDF to Text](https://tryflipp.pages.dev/tools/pdf-to-text/) — Extract plain text content from PDF documents.
-- [Text to PDF](https://tryflipp.pages.dev/tools/text-to-pdf/) — Convert plain text files into clean PDF documents.
+- [PDF to Word](https://tryflipp.pages.dev/tools/pdf-to-word/) — Convert PDF documents to editable Word (.docx) files (browser local + OCR).
+- [PDF to PNG](https://tryflipp.pages.dev/tools/pdf-to-png/) — Render PDF pages as high-resolution PNG or JPG images (browser local + WebMCP).
+- [Images to PDF](https://tryflipp.pages.dev/tools/images-to-pdf/) — Convert PNG/JPEG images into PDF (`images-to-pdf` via API/MCP/WebMCP).
+- [PDF to Text](https://tryflipp.pages.dev/tools/pdf-to-text/) — Extract plain text & Hindi/English OCR (browser local + WebMCP).
+- [Text to PDF](https://tryflipp.pages.dev/tools/text-to-pdf/) — Convert plain text into a paginated PDF (`text-to-pdf` via API/MCP/WebMCP).
 
 ### Organization & Page Management
-- [Merge PDF](https://tryflipp.pages.dev/tools/merge-pdf/) — Combine multiple PDF files into a single document.
-- [Split PDF](https://tryflipp.pages.dev/tools/split-pdf/) — Split a PDF document into separate page ranges or individual files.
-- [Delete PDF Pages](https://tryflipp.pages.dev/tools/delete-pdf-pages/) — Delete unwanted pages from a PDF document.
-- [Rearrange PDF](https://tryflipp.pages.dev/tools/rearrange-pdf/) — Reorder, rotate, or organize PDF pages.
+- [Merge PDF](https://tryflipp.pages.dev/tools/merge-pdf/) — Combine multiple PDF files into one (`merge-pdf` via API/MCP/WebMCP).
+- [Split PDF](https://tryflipp.pages.dev/tools/split-pdf/) — Extract page ranges or split every N pages (`split-pdf` via API/MCP/WebMCP).
+- [Delete PDF Pages](https://tryflipp.pages.dev/tools/delete-pdf-pages/) — Delete unwanted 1-based pages (`delete-pdf-pages` via API/MCP/WebMCP).
+- [Rearrange PDF](https://tryflipp.pages.dev/tools/rearrange-pdf/) — Reorder and rotate pages (`rearrange-pdf` via API/MCP/WebMCP).
 
 ### Security & Optimization
-- [Compress PDF](https://tryflipp.pages.dev/tools/compress-pdf/) — Reduce PDF file size while maintaining visual quality.
-- [Protect PDF](https://tryflipp.pages.dev/tools/protect-pdf/) — Encrypt PDF documents with password protection.
-- [Unlock PDF](https://tryflipp.pages.dev/tools/unlock-pdf/) — Remove password protection or restrictions from PDF files.
+- [Compress PDF](https://tryflipp.pages.dev/tools/compress-pdf/) — Reduce PDF size locally (`compress-pdf` via API/MCP/WebMCP).
+- [Protect PDF](https://tryflipp.pages.dev/tools/protect-pdf/) — Encrypt PDF documents with a password in-browser.
+- [Unlock PDF](https://tryflipp.pages.dev/tools/unlock-pdf/) — Remove owner restrictions (`unlock-pdf` via API/MCP/WebMCP).
 
 ### Editing & Annotation
-- [Edit PDF](https://tryflipp.pages.dev/tools/edit-pdf/) — Add text, freehand drawings, highlights, and images directly to PDF pages.
-- [Add Watermark](https://tryflipp.pages.dev/tools/add-watermark/) — Add custom text watermarks to PDF pages.
-- [Add Page Numbers](https://tryflipp.pages.dev/tools/add-page-numbers/) — Insert customizable page numbers into PDF documents.
-- [Sign PDF](https://tryflipp.pages.dev/tools/sign-pdf/) — Sign PDF documents with drawn signatures or image signatures.
+- [Edit PDF](https://tryflipp.pages.dev/tools/edit-pdf/) — Add text and rectangle overlays (`edit-pdf` via API/MCP/WebMCP).
+- [Add Watermark](https://tryflipp.pages.dev/tools/add-watermark/) — Stamp customizable text watermarks (`add-watermark` via API/MCP/WebMCP).
+- [Add Page Numbers](https://tryflipp.pages.dev/tools/add-page-numbers/) — Insert customizable sequential page numbers (`add-page-numbers` via API/MCP/WebMCP).
+- [Sign PDF](https://tryflipp.pages.dev/tools/sign-pdf/) — Place PNG/JPEG or typed signatures (`sign-pdf` via API/MCP/WebMCP).
 
-## Important Capabilities & Privacy Features
+## Key Documentation Pages
 
-- **Client-Side Technology:** Leverages PDF.js, pdf-lib, Tesseract.js, and WebAssembly for in-browser processing.
-- **Sensitive Document Processing:** Ideal for processing bank statements, tax forms, medical records, legal contracts, and personal documents without third-party exposure.
-- **Offline Capability:** Works seamlessly without sending data back to central servers after page load.
-
-## Project & Community Links
-
-- [GitHub Repository](https://github.com/unfollowaman/flipp) — Open-source source code and issue tracker.
-- [AI Plugin Schema](https://tryflipp.pages.dev/ai-plugin.json) — OpenAPI manifest for AI plugin integrations.
+- [Flipp Homepage](https://tryflipp.pages.dev/)
+- [Tools Directory](https://tryflipp.pages.dev/tools/)
+- [Guides & Blog](https://tryflipp.pages.dev/blog/)
+- [About Flipp](https://tryflipp.pages.dev/about/)
+- [Privacy Policy](https://tryflipp.pages.dev/privacy-policy/)
+- [Terms of Service](https://tryflipp.pages.dev/terms/)

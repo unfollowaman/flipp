@@ -1,4 +1,9 @@
 {
+  "name": "flipp-pdf-tools",
+  "version": "1.0.0",
+  "bin": {
+    "flipp-pdf-mcp": "./mcp/flipp-mcp.js"
+  },
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",

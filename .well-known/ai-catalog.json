@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "provider": "Flipp",
+  "resources": [
+    {
+      "rel": "llms-txt",
+      "href": "/llms.txt",
+      "mediaType": "text/markdown"
+    },
+    {
+      "rel": "llms-full-txt",
+      "href": "/llms-full.txt",
+      "mediaType": "text/markdown"
+    },
+    {
+      "rel": "a2a-agent-card",
+      "href": "/.well-known/agent-card.json",
+      "mediaType": "application/json"
+    },
+    {
+      "rel": "mcp-server-card",
+      "href": "/.well-known/mcp/server-card.json",
+      "mediaType": "application/json"
+    },
+    {
+      "rel": "openapi-spec",
+      "href": "/openapi.json",
+      "mediaType": "application/json"
+    },
+    {
+      "rel": "mcp-endpoint",
+      "href": "/mcp",
+      "mediaType": "application/json"
+    },
+    {
+      "rel": "rest-catalog",
+      "href": "/api/v1/tools",
+      "mediaType": "application/json"
+    }
+  ]
+}

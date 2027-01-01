@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "name": "flipp-pdf",
+  "title": "Flipp PDF Tools MCP",
+  "version": "1.0.0",
+  "description": "Stateless, privacy-first PDF manipulation tools (inspect, merge, split, delete pages, rearrange, compress, watermark, page numbers, text-to-pdf, images-to-pdf, sign, edit, unlock) for AI agents.",
+  "protocolVersion": "2025-03-26",
+  "authentication": {
+    "type": "none"
+  },
+  "transports": [
+    {
+      "type": "streamable-http",
+      "url": "https://tryflipp.pages.dev/mcp",
+      "processingModel": "stateless-in-memory-zero-storage"
+    },
+    {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "flipp-pdf-mcp"],
+      "processingModel": "100-percent-local-on-device"
+    }
+  ],
+  "browserIntegration": {
+    "standard": "WebMCP",
+    "entryPoint": "document.modelContext",
+    "clientApi": "window.FlippAgent"
+  },
+  "tools": [
+    { "name": "inspect_pdf", "description": "Inspect page count, page dimensions, rotation, and PDF metadata" },
+    { "name": "merge_pdf", "description": "Combine multiple PDFs in order into a single document" },
+    { "name": "split_pdf", "description": "Extract page ranges or chunk PDFs into N-page parts" },
+    { "name": "delete_pdf_pages", "description": "Delete 1-based page numbers from a PDF" },
+    { "name": "rearrange_pdf", "description": "Reorder and rotate PDF pages" },
+    { "name": "compress_pdf", "description": "Repack PDF streams with object streams" },
+    { "name": "add_watermark", "description": "Overlay customizable text watermark across pages" },
+    { "name": "add_page_numbers", "description": "Add formatted page numbers to PDF pages" },
+    { "name": "text_to_pdf", "description": "Create multi-page PDF from UTF-8 plain text" },
+    { "name": "images_to_pdf", "description": "Combine PNG/JPEG images into a PDF" },
+    { "name": "sign_pdf", "description": "Place typed signature/initials on a PDF page" },
+    { "name": "edit_pdf", "description": "Stamp text, highlight, or rectangle annotations on PDF pages" },
+    { "name": "unlock_pdf", "description": "Strip encryption restrictions from PDF files" }
+  ],
+  "documentation": {
+    "llmsTxt": "https://tryflipp.pages.dev/llms.txt",
+    "llmsFullTxt": "https://tryflipp.pages.dev/llms-full.txt",
+    "openApi": "https://tryflipp.pages.dev/openapi.json"
+  },
+  "clientConfigExample": {
+    "mcpServers": {
+      "flipp-pdf-http": {
+        "type": "http",
+        "url": "https://tryflipp.pages.dev/mcp"
+      },
+      "flipp-pdf-local": {
+        "command": "npx",
+        "args": ["-y", "flipp-pdf-mcp"]
+      }
+    }
+  }
+}

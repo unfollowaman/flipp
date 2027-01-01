@@ -29,11 +29,37 @@
 /favicon.png
   Cache-Control: public, max-age=2592000
 
+/.well-known/*
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, POST, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, Accept, Mcp-Session-Id
+
+/llms.txt
+  Cache-Control: public, max-age=3600
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/llms-full.txt
+  Cache-Control: public, max-age=3600
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/ai-plugin.json
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
+/openapi.json
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+
 /*.html
   Cache-Control: public, max-age=3600
+  Vary: Accept
 
 /tools/*.html
   Cache-Control: public, max-age=3600
+  Vary: Accept
 
 /*
   X-Content-Type-Options: nosniff
